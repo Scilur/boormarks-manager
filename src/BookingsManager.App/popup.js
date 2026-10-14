@@ -11,6 +11,17 @@ $(document).ready(async function() {
     hideManageActionSets();
   });
 
+  const btnEditSession = $('#btnEditSession')[0];
+  btnEditSession.onClick("show", function() {
+    showEditSession();
+  });
+  btnEditSession.onClick("hide", function() {
+    hideEditSession();
+  });
+
+
+
+
 
   $("#divActionSetDetails").hide();
 
@@ -122,6 +133,19 @@ $(document).ready(async function() {
   });
 
 
+  $('#btnOpenNewTab').on('click', async () => {
+    const tabs = await chrome.tabs.query({ currentWindow: true });
+    const lastTab = tabs.reduce((latest, tab) => {
+      return tab.index > (latest?.index ?? -1) ? tab : latest;
+    }, null);
+
+    await chrome.tabs.create({
+      url: 'about:blank',
+      index: (lastTab?.index ?? 0) + 1,
+      active: true,
+      openerTabId: lastTab?.id
+    });
+  });
 });
 
 
@@ -133,6 +157,27 @@ async function showManageActionSets() {
 async function hideManageActionSets() {
   $("#divManageActionSets").hide();
 }
+
+
+
+
+
+
+async function showManageActionSets() {
+  
+
+  //tableShowAll = await initTable("#tableAll");
+  //$("#divManageActionSets").show();
+}
+
+async function hideManageActionSets() {
+  //$("#divManageActionSets").hide();
+}
+
+
+
+
+
 
 
 
