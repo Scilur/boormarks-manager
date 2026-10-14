@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks Manager",
+  "version": "1.0",
+  "description": "Manage your bookmarks efficiently.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "./libs/jquery-4.0.0/jquery-4.0.0.slim.min.js",
+        "content.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 650px; 
+    font-family: Arial, 
+    sans-serif; 
+    padding: 10px; 
+    margin: 0;
+    background-color: #E6E6E6;
+}
+
+.top-menu {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+
+button { 
+    width: 100%; 
+    padding: 8px; 
+    background-color: #007bff; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+
+button:hover { 
+    background-color: #0056b3; 
+}
+
+button.button-custom-small {
+    margin-bottom: 6px;
+}
+
+.info { 
+    font-size: 11px; 
+    color: #555; 
+    text-align: center; 
+}
+
+.separator-s { 
+    height: 10px; 
+}
+
+.top-hr { 
+    border-top: 1px solid #ccc; 
+}
+
+
+
+
+
+.field-row { 
+    margin-bottom: 8px; 
+}
+
+.frm-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    flex-wrap: nowrap;
+    margin-left: 0;
+    padding-left: 0;
+    padding-bottom: 10px;
+}
+.frm-field .form-textbox:last-of-type {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.href-button-circle-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    padding: 0 10px;
+    vertical-align: middle;
+}
+
+.href-button-circle-md {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    padding: 0 10px;
+    vertical-align: middle;
+}
+
+#btnRemoveField {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+}
+
+.green-circle {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.green-circle:hover {
+    background-color: #218838;
+}
+
+.blue-circle {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.blue-circle:hover {
+    background-color: #138496;
+}
+
+.yellow-circle {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.yellow-circle:hover {
+    background-color: #e0a800;
+}
+
+.orange-circle {
+    background-color: #fd7e14;
+    color: #fff;
+}
+
+.orange-circle:hover {
+    background-color: #e95420;
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    column-gap: 6px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+}
+
+#tableAll .tabulator-cell {
+    overflow: visible;
+}
+
+#tableAll .tabulator-cell button {
+    width: auto;
+    padding: 3px 8px;
+    margin: 2px 4px 2px 0;
+}
+
+.table-actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.red-circle {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.red-circle:hover {
+    background-color: #c82333;
+}
+
+.fixed-150 {
+    width: 150px;
+    align-content: left;
+}
