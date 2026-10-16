@@ -12,25 +12,20 @@
 <body>
   <!-- TOP MENU -->
   <div class="top-menu">
-        <a href="#" id="btnSaveSession" class="toggle-link-element href-button">
-        Save Session
-    </a>
-    <a href="#" id="btnRestoreSession" class="toggle-link-element href-button">
-        Restore Session
-    </a>
-    <toggle-button id="btnManageActionSets"
-      init-title="Manage Action Sets" init-state-code="show" 
-      alt-title="Close" alt-state-code="hide"></toggle-button>
-    
-      <toggle-button id="btnEditSession"
-      init-title="Edit Session" init-state-code="show" 
-      alt-title="Close" alt-state-code="hide"></toggle-button>
-      
+    <div>
+      <a href="#" id="btnSaveSession" class="toggle-link-element href-button">Save Session</a>
+    </div>
+    <div>
+      <a href="#" id="btnRestoreSession" class="toggle-link-element href-button">Restore Session</a>
+    </div>
+    <div>
+      <a href="#" id="btnEditSession" class="toggle-link-element href-button">Edit Session</a>
+    </div>
   </div>
   <!-- TOP MENU -->
   
   <!-- ACTION SETS MANAGEMENT -->
-  <div id="divManageActionSets">
+  <div id="divManageActionSets" hidden>
     <div class="card">
       <div class="card-body">
         <div id="tableAll"></div>
@@ -42,54 +37,22 @@
     </div>
     
 
-    <div id="divActionSetDetails">
+    <div id="divActionSetDetails" hidden>
 
       <div class="separator-s"></div>
       <div class="card">
         <div class="card-body">
-
-
-          <input type="hidden" id="txtActionSetId" />
-          <url-path id="urlPathControl" name="urlPathControl"></url-path>
-          <div class="separator-s"></div>
-          <div id="actionSetDetails">
-            <div>
-              <input type="text" id="txtSetName" class="form-control form-control-sm" placeholder="Set Name" />
-            </div>
-            <div class="separator-s"></div>
-            <div>
-              <div class="form-check form-switch">
-                <label class="form-check-label" for="chbxIsPinned">Is Pinned</label>
-                <input class="form-check-input" type="checkbox" role="switch" id="chbxIsPinned" name="chbxIsPinned" />
-              </div>
-            </div>
-            <div class="separator-s"></div>
-            <div>
-              <div id="fieldsContainer"></div>
-              <div class="action-row">
-                <a href="#" id="btnAddField" class="button-custom-small href-button-circle-sm green-circle">Add Field</a>
-                <a href="#" id="btnSaveActionSet" class="button-custom-small href-button-circle-sm blue-circle">Save</a>
-                <div class="action-buttons">
-                  <a href="#" id="btnClearActionSet" class="button-custom-small href-button-circle-sm yellow-circle">Clear</a>
-                  <a href="#" id="btnActionSetCancel" class="button-custom-small href-button-circle-sm orange-circle">Cancel</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
         </div>
       </div>
 
     </div>
 
     <div class="separator-s"></div>
-
   </div>
   <!-- ACTION SETS MANAGEMENT -->  
 
   <!-- ACTIONS BUTTONS -->
-  <div class="card">
+  <div class="card" hidden>
     <div class="card-body">
       <div class="info">Quick Actions:</div>
       <button id="btnSendStoredData" class="btn btn-sm btn-primary" title="Do Action">Run Page Action</button>
