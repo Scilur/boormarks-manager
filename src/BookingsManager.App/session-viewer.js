@@ -52,7 +52,7 @@ function renderSessionData(data, container = document.getElementById("sessionCon
 function createTabItem(tab, sessionIndex, tabIndex) {
   const item = document.createElement("div");
   item.className = "session-tab-item";
-  item.draggable = true;
+  item.draggable = false;
   item.dataset.sessionIndex = sessionIndex;
   item.dataset.tabIndex = tabIndex;
   item.title = "Drag to reorder or move to another window";
@@ -63,16 +63,36 @@ function createTabItem(tab, sessionIndex, tabIndex) {
   const url = typeof tab?.url === "string" ? tab.url : "";
   const safeUrl = getSafeTabUrl(url);
 
+  const dragHandle = document.createElement("span");
+  dragHandle.className = "session-tab-drag-handle";
+  dragHandle.draggable = true;
+  dragHandle.setAttribute("aria-label", "Drag link");
+  dragHandle.textContent = "⠿";
+  item.append(dragHandle);
+
   if (safeUrl) {
     const link = document.createElement("a");
     link.href = safeUrl;
     link.textContent = title;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    link.draggable = false;
     item.append(link);
   } else {
-    item.textContent = title;
+    const label = document.createElement("span");
+    label.textContent = title;
+    item.append(label);
   }
+
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "session-tab-delete";
+  deleteButton.type = "button";
+  deleteButton.dataset.sessionIndex = sessionIndex;
+  deleteButton.dataset.tabIndex = tabIndex;
+  deleteButton.setAttribute("aria-label", `Delete ${title}`);
+  deleteButton.title = "Delete link";
+  deleteButton.textContent = "×";
+  item.append(deleteButton);
 
   return item;
 }
@@ -83,9 +103,24 @@ function initializeDragAndDrop(container) {
   }
   initializedDropContainers.add(container);
 
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest(".session-tab-delete");
+    if (!button || !container.contains(button)) {
+      return;
+    }
+
+    event.preventDefault();
+    removeTab({
+      sessionIndex: Number(button.dataset.sessionIndex),
+      tabIndex: Number(button.dataset.tabIndex)
+    }, container);
+  });
+
   container.addEventListener("dragstart", (event) => {
-    const item = event.target.closest(".session-tab-item");
-    if (!item || !container.contains(item)) {
+    const handle = event.target.closest(".session-tab-drag-handle");
+    const item = handle?.closest(".session-tab-item");
+    if (!handle || !item || !container.contains(item)) {
+      event.preventDefault();
       return;
     }
 
@@ -103,14 +138,14 @@ function initializeDragAndDrop(container) {
       return;
     }
 
-    const target = getDropTarget(event.target, container);
+    const target = getDropTarget(event.target, container, event.clientY);
     if (!target) {
       return;
     }
 
     event.preventDefault();
     event.dataTransfer.dropEffect = "move";
-    setCurrentDropTarget(target.element);
+    setCurrentDropTarget(target.element, target.position);
   });
 
   container.addEventListener("drop", (event) => {
@@ -118,7 +153,7 @@ function initializeDragAndDrop(container) {
       return;
     }
 
-    const target = getDropTarget(event.target, container);
+    const target = getDropTarget(event.target, container, event.clientY);
     if (!target) {
       return;
     }
@@ -135,23 +170,39 @@ function initializeDragAndDrop(container) {
   });
 }
 
-function getDropTarget(target, container) {
+function getDropTarget(target, container, clientY) {
   if (!(target instanceof Element)) {
     return null;
   }
 
-  const cardContent = target.closest(".session-card-content");
-  if (!cardContent || !container.contains(cardContent)) {
+  const card = target.closest(".session-card");
+  if (!card || !container.contains(card)) {
+    return null;
+  }
+
+  const cardContent = card.querySelector(".session-card-content");
+  if (!cardContent) {
     return null;
   }
 
   const item = target.closest(".session-tab-item");
+  const isTabTarget = item && cardContent.contains(item);
+  const heading = target.closest("summary");
+  const isHeadingTarget = heading && heading.parentElement === card;
+  let insertAfter = false;
+  if (isTabTarget) {
+    const bounds = item.getBoundingClientRect();
+    insertAfter = clientY >= bounds.top + bounds.height / 2;
+  }
   return {
     sessionIndex: Number(cardContent.dataset.sessionIndex),
-    tabIndex: item && cardContent.contains(item)
-      ? Number(item.dataset.tabIndex)
+    tabIndex: isTabTarget
+      ? Number(item.dataset.tabIndex) + Number(insertAfter)
       : null,
-    element: item && cardContent.contains(item) ? item : cardContent
+    element: isTabTarget ? item : (isHeadingTarget ? heading : cardContent),
+    position: isTabTarget
+      ? (insertAfter ? "drop-after" : "drop-before")
+      : (isHeadingTarget ? "drop-header" : null)
   };
 }
 
@@ -184,18 +235,37 @@ function moveTab(source, target, container) {
   renderSessionData(sessionData, container, openStates);
 }
 
-function setCurrentDropTarget(target) {
-  if (currentDropTarget === target) {
+function removeTab(target, container) {
+  const tabs = sessionData[target.sessionIndex]?.tabs;
+  if (!Array.isArray(tabs) || !Number.isInteger(target.tabIndex)
+      || target.tabIndex < 0 || target.tabIndex >= tabs.length) {
+    return;
+  }
+
+  tabs.splice(target.tabIndex, 1);
+  const openStates = Array.from(
+    container.querySelectorAll(".session-card"),
+    (card) => card.open
+  );
+  renderSessionData(sessionData, container, openStates);
+}
+
+function setCurrentDropTarget(target, position) {
+  if (currentDropTarget?.element === target && currentDropTarget.position === position) {
     return;
   }
 
   clearCurrentDropTarget();
-  currentDropTarget = target;
-  currentDropTarget.classList.add("drop-target");
+  currentDropTarget = { element: target, position };
+  if (position) {
+    currentDropTarget.element.classList.add(position);
+  }
 }
 
 function clearCurrentDropTarget() {
-  currentDropTarget?.classList.remove("drop-target");
+  if (currentDropTarget?.position) {
+    currentDropTarget.element.classList.remove(currentDropTarget.position);
+  }
   currentDropTarget = null;
 }
 

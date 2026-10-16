@@ -40,32 +40,89 @@ h1 {
   background: #dfe7f1;
 }
 
+.session-card > summary.drop-header {
+  background: #d5e5fa;
+  box-shadow: inset 0 0 0 2px #0b5ed7;
+}
+
 .session-card-content {
   padding: 8px 18px 14px;
 }
 
 .session-tab-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-top: 8px;
   padding: 10px 12px;
   overflow-wrap: anywhere;
   border: 1px solid #e3e7ec;
   border-radius: 5px;
   background: #fff;
-  cursor: grab;
 }
 
-.session-tab-item:active {
+.session-tab-drag-handle {
+  flex: 0 0 18px;
+  color: #737d89;
+  cursor: grab;
+  user-select: none;
+  text-align: center;
+  line-height: 1;
+}
+
+.session-tab-drag-handle:active {
   cursor: grabbing;
+}
+
+.session-tab-item a,
+.session-tab-item > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.session-tab-delete {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #737d89;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 20px;
+}
+
+.session-tab-delete:hover,
+.session-tab-delete:focus-visible {
+  background: #f8d7da;
+  color: #b02a37;
 }
 
 .session-tab-item.is-dragging {
   opacity: 0.45;
 }
 
-.session-tab-item.drop-target,
-.session-card-content.drop-target {
-  outline: 2px dashed #0b5ed7;
-  outline-offset: 2px;
+.session-tab-item.drop-before::before,
+.session-tab-item.drop-after::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: #0b5ed7;
+  content: "";
+  pointer-events: none;
+}
+
+.session-tab-item.drop-before::before {
+  top: -5px;
+}
+
+.session-tab-item.drop-after::after {
+  bottom: -5px;
 }
 
 .session-tab-item a {
