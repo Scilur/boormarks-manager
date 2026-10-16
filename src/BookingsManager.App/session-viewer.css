@@ -1,0 +1,74 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #f3f5f8;
+  color: #212529;
+  font-family: Arial, sans-serif;
+}
+
+.session-viewer {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.session-card {
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 5%);
+}
+
+.session-card summary {
+  padding: 14px 18px;
+  background: #e9eef5;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.session-card summary:hover {
+  background: #dfe7f1;
+}
+
+.session-card-content {
+  padding: 8px 18px 14px;
+}
+
+.session-tab-item {
+  margin-top: 8px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid #e3e7ec;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.session-tab-item a {
+  color: #0b5ed7;
+  text-decoration: none;
+}
+
+.session-tab-item a:hover {
+  text-decoration: underline;
+}
+
+.session-message {
+  padding: 14px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.session-message-error {
+  color: #842029;
+  background: #f8d7da;
+}

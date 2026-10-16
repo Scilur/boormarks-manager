@@ -16,7 +16,7 @@ $(document).ready(async function() {
     showEditSession();
   });
   btnEditSession.onClick("hide", function() {
-    hideEditSession();
+    //hideEditSession();
   });
 
 
@@ -364,4 +364,12 @@ function clearActionSetDetails() {
     $("#txtSetName").val("");
     $("#chbxIsPinned").prop("checked", false);
     $("#fieldsContainer").empty();
+}
+
+
+async function showEditSession() {
+  await chrome.tabs.create({
+    url: chrome.runtime.getURL("session-viewer.html"),
+    active: true
+  });
 }
