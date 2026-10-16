@@ -3,15 +3,23 @@ let draggedTab = null;
 let currentDropTarget = null;
 const initializedDropContainers = new WeakSet();
 
-function renderSessionData(data, container = document.getElementById("sessionContent"), openStates = []) {
+function getSessionContainers() {
+  return [
+    document.getElementById("sessionContentLeft"),
+    document.getElementById("sessionContentRight")
+  ].filter(Boolean);
+}
+
+function renderSessionData(data) {
   if (!Array.isArray(data)) {
     throw new TypeError("Session data must be an array.");
   }
-  if (!container) {
-    throw new Error("Session content container was not found.");
-  }
 
   sessionData = data;
+  renderAllSessionViews();
+}
+
+function renderSessionView(data, container, openStates = []) {
   initializeDragAndDrop(container);
   container.replaceChildren();
 
@@ -113,7 +121,7 @@ function initializeDragAndDrop(container) {
     removeTab({
       sessionIndex: Number(button.dataset.sessionIndex),
       tabIndex: Number(button.dataset.tabIndex)
-    }, container);
+    });
   });
 
   container.addEventListener("dragstart", (event) => {
@@ -159,7 +167,7 @@ function initializeDragAndDrop(container) {
     }
 
     event.preventDefault();
-    moveTab(draggedTab, target, container);
+    moveTab(draggedTab, target);
     draggedTab = null;
     clearCurrentDropTarget();
   });
@@ -206,7 +214,7 @@ function getDropTarget(target, container, clientY) {
   };
 }
 
-function moveTab(source, target, container) {
+function moveTab(source, target) {
   const sourceTabs = sessionData[source.sessionIndex]?.tabs;
   const destinationSession = sessionData[target.sessionIndex];
   if (!Array.isArray(sourceTabs) || !destinationSession) {
@@ -228,14 +236,10 @@ function moveTab(source, target, container) {
   }
   destinationTabs.splice(insertionIndex, 0, tab);
 
-  const openStates = Array.from(
-    container.querySelectorAll(".session-card"),
-    (card) => card.open
-  );
-  renderSessionData(sessionData, container, openStates);
+  renderAllSessionViews();
 }
 
-function removeTab(target, container) {
+function removeTab(target) {
   const tabs = sessionData[target.sessionIndex]?.tabs;
   if (!Array.isArray(tabs) || !Number.isInteger(target.tabIndex)
       || target.tabIndex < 0 || target.tabIndex >= tabs.length) {
@@ -243,11 +247,24 @@ function removeTab(target, container) {
   }
 
   tabs.splice(target.tabIndex, 1);
-  const openStates = Array.from(
-    container.querySelectorAll(".session-card"),
-    (card) => card.open
-  );
-  renderSessionData(sessionData, container, openStates);
+  renderAllSessionViews();
+}
+
+function renderAllSessionViews() {
+  const containers = getSessionContainers();
+  const viewStates = containers.map((container) => ({
+    container,
+    scrollTop: container.parentElement.scrollTop,
+    openStates: Array.from(
+      container.querySelectorAll(".session-card"),
+      (card) => card.open
+    )
+  }));
+
+  viewStates.forEach(({ container, openStates, scrollTop }) => {
+    renderSessionView(sessionData, container, openStates);
+    container.parentElement.scrollTop = scrollTop;
+  });
 }
 
 function setCurrentDropTarget(target, position) {
@@ -290,18 +307,21 @@ function createMessage(text, isError = false) {
 }
 
 async function loadExampleSession() {
-  const container = document.getElementById("sessionContent");
+  const containers = getSessionContainers();
   try {
     const response = await fetch(chrome.runtime.getURL("session-example.json"));
     if (!response.ok) {
       throw new Error(`Could not load session data (${response.status}).`);
     }
-    renderSessionData(await response.json(), container);
+    const data = await response.json();
+    renderSessionData(data);
   } catch (error) {
     console.error("Failed to load session data:", error);
-    container?.replaceChildren(
-      createMessage(`Failed to load session data: ${error.message}`, true)
-    );
+    containers.forEach((container) => {
+      container.replaceChildren(
+        createMessage(`Failed to load session data: ${error.message}`, true)
+      );
+    });
   }
 }
 

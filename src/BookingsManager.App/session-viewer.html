@@ -9,7 +9,14 @@
 <body>
   <main class="session-viewer">
     <h1>Session</h1>
-    <div id="sessionContent" aria-live="polite"></div>
+    <div class="session-panes">
+      <section class="session-pane" aria-label="Left session view">
+        <div id="sessionContentLeft" class="session-pane-content" aria-live="polite"></div>
+      </section>
+      <section class="session-pane" aria-label="Right session view">
+        <div id="sessionContentRight" class="session-pane-content" aria-live="polite"></div>
+      </section>
+    </div>
   </main>
   <script src="session-viewer.js"></script>
 </body>
