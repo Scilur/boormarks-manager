@@ -1,4 +1,9 @@
-function renderSessionData(data, container = document.getElementById("sessionContent")) {
+let sessionData = [];
+let draggedTab = null;
+let currentDropTarget = null;
+const initializedDropContainers = new WeakSet();
+
+function renderSessionData(data, container = document.getElementById("sessionContent"), openStates = []) {
   if (!Array.isArray(data)) {
     throw new TypeError("Session data must be an array.");
   }
@@ -6,6 +11,8 @@ function renderSessionData(data, container = document.getElementById("sessionCon
     throw new Error("Session content container was not found.");
   }
 
+  sessionData = data;
+  initializeDragAndDrop(container);
   container.replaceChildren();
 
   if (data.length === 0) {
@@ -16,7 +23,7 @@ function renderSessionData(data, container = document.getElementById("sessionCon
   data.forEach((session, index) => {
     const card = document.createElement("details");
     card.className = "session-card";
-    card.open = true;
+    card.open = openStates[index] ?? true;
 
     const heading = document.createElement("summary");
     const windowLabel = session?.windowId == null
@@ -28,10 +35,13 @@ function renderSessionData(data, container = document.getElementById("sessionCon
 
     const cardContent = document.createElement("div");
     cardContent.className = "session-card-content";
+    cardContent.dataset.sessionIndex = index;
     if (tabs.length === 0) {
       cardContent.append(createMessage("No tabs in this window."));
     } else {
-      tabs.forEach((tab) => cardContent.append(createTabItem(tab)));
+      tabs.forEach((tab, tabIndex) => {
+        cardContent.append(createTabItem(tab, index, tabIndex));
+      });
     }
 
     card.append(cardContent);
@@ -39,9 +49,13 @@ function renderSessionData(data, container = document.getElementById("sessionCon
   });
 }
 
-function createTabItem(tab) {
+function createTabItem(tab, sessionIndex, tabIndex) {
   const item = document.createElement("div");
   item.className = "session-tab-item";
+  item.draggable = true;
+  item.dataset.sessionIndex = sessionIndex;
+  item.dataset.tabIndex = tabIndex;
+  item.title = "Drag to reorder or move to another window";
 
   const title = typeof tab?.title === "string" && tab.title.length > 0
     ? tab.title
@@ -61,6 +75,128 @@ function createTabItem(tab) {
   }
 
   return item;
+}
+
+function initializeDragAndDrop(container) {
+  if (initializedDropContainers.has(container)) {
+    return;
+  }
+  initializedDropContainers.add(container);
+
+  container.addEventListener("dragstart", (event) => {
+    const item = event.target.closest(".session-tab-item");
+    if (!item || !container.contains(item)) {
+      return;
+    }
+
+    draggedTab = {
+      sessionIndex: Number(item.dataset.sessionIndex),
+      tabIndex: Number(item.dataset.tabIndex)
+    };
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", "session-tab");
+    item.classList.add("is-dragging");
+  });
+
+  container.addEventListener("dragover", (event) => {
+    if (!draggedTab) {
+      return;
+    }
+
+    const target = getDropTarget(event.target, container);
+    if (!target) {
+      return;
+    }
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    setCurrentDropTarget(target.element);
+  });
+
+  container.addEventListener("drop", (event) => {
+    if (!draggedTab) {
+      return;
+    }
+
+    const target = getDropTarget(event.target, container);
+    if (!target) {
+      return;
+    }
+
+    event.preventDefault();
+    moveTab(draggedTab, target, container);
+    draggedTab = null;
+    clearCurrentDropTarget();
+  });
+
+  container.addEventListener("dragend", () => {
+    draggedTab = null;
+    clearCurrentDropTarget();
+  });
+}
+
+function getDropTarget(target, container) {
+  if (!(target instanceof Element)) {
+    return null;
+  }
+
+  const cardContent = target.closest(".session-card-content");
+  if (!cardContent || !container.contains(cardContent)) {
+    return null;
+  }
+
+  const item = target.closest(".session-tab-item");
+  return {
+    sessionIndex: Number(cardContent.dataset.sessionIndex),
+    tabIndex: item && cardContent.contains(item)
+      ? Number(item.dataset.tabIndex)
+      : null,
+    element: item && cardContent.contains(item) ? item : cardContent
+  };
+}
+
+function moveTab(source, target, container) {
+  const sourceTabs = sessionData[source.sessionIndex]?.tabs;
+  const destinationSession = sessionData[target.sessionIndex];
+  if (!Array.isArray(sourceTabs) || !destinationSession) {
+    return;
+  }
+
+  if (!Array.isArray(destinationSession.tabs)) {
+    destinationSession.tabs = [];
+  }
+  const destinationTabs = destinationSession.tabs;
+  if (!Number.isInteger(source.tabIndex) || source.tabIndex < 0 || source.tabIndex >= sourceTabs.length) {
+    return;
+  }
+
+  const [tab] = sourceTabs.splice(source.tabIndex, 1);
+  let insertionIndex = target.tabIndex ?? destinationTabs.length;
+  if (sourceTabs === destinationTabs && source.tabIndex < insertionIndex) {
+    insertionIndex -= 1;
+  }
+  destinationTabs.splice(insertionIndex, 0, tab);
+
+  const openStates = Array.from(
+    container.querySelectorAll(".session-card"),
+    (card) => card.open
+  );
+  renderSessionData(sessionData, container, openStates);
+}
+
+function setCurrentDropTarget(target) {
+  if (currentDropTarget === target) {
+    return;
+  }
+
+  clearCurrentDropTarget();
+  currentDropTarget = target;
+  currentDropTarget.classList.add("drop-target");
+}
+
+function clearCurrentDropTarget() {
+  currentDropTarget?.classList.remove("drop-target");
+  currentDropTarget = null;
 }
 
 function getSafeTabUrl(value) {

@@ -146,6 +146,36 @@ $(document).ready(async function() {
       openerTabId: lastTab?.id
     });
   });
+
+  $("#btnAddActionSet").on("click", function(e) {
+    e.preventDefault();
+    beginAddActionSet();
+  });
+
+//// session save/load buttons
+  $("#btnSaveSession").on("click", async function(e) {
+    e.preventDefault();
+
+    try {
+      const sessionData = await getSessionData();
+      await DRE.SessionRepository.save(sessionData);
+      alert("Session saved successfully!");
+    } catch (error) {
+      alert(`Could not save session: ${error.message}`);
+    }
+  });
+
+  $("#btnRestoreSession").on("click", async function(e) {
+    e.preventDefault();
+    try {
+      const sessionData = await DRE.SessionRepository.load();
+      await setSessionData(sessionData);
+      alert("Session restored successfully!");
+    } catch (error) {
+      alert(`Could not restore session: ${error.message}`);
+    }
+  });
+
 });
 
 
