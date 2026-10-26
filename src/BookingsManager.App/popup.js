@@ -22,7 +22,7 @@ $(document).ready(async function() {
 
 async function saveSessionHandler() {
   try {
-    const sessionData = await getSessionData();
+    const sessionData = await DRE.SessionManager.getSessionData();
     await DRE.SessionRepository.save(sessionData);
     alert("Session saved successfully!");
   } catch (error) {
@@ -33,7 +33,7 @@ async function saveSessionHandler() {
 async function restoreSessionHandler() {
   try {
     const sessionData = await DRE.SessionRepository.load();
-    await setSessionData(sessionData);
+    await DRE.SessionManager.setSessionData(sessionData);
     alert("Session restored successfully!");
   } catch (error) {
     alert(`Could not restore session: ${error.message}`);
@@ -46,3 +46,6 @@ async function showEditSession() {
     active: true
   });
 }
+
+
+

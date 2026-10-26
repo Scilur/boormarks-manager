@@ -1,6 +1,7 @@
 let sessionData = [];
 let draggedTab = null;
 let currentDropTarget = null;
+let pendingWindowDeleteIndex = null;
 const initializedDropContainers = new WeakSet();
 
 function getSessionContainers() {
@@ -11,34 +12,75 @@ function getSessionContainers() {
 }
 
 function renderSessionData(data) {
-  if (!Array.isArray(data)) {
-    throw new TypeError("Session data must be an array.");
+  if (!data || typeof data !== "object" || Array.isArray(data)
+      || !Array.isArray(data.windows)) {
+    throw new TypeError("Session data must be an object with a windows array.");
   }
 
   sessionData = data;
+  renderSessionMetadata(data);
   renderAllSessionViews();
+}
+
+function renderSessionMetadata(data) {
+  const title = document.getElementById("sessionTitle");
+  if (title) {
+    title.textContent = data.session_name || "Session";
+  }
+
+  const timestamp = document.getElementById("sessionTimestamp");
+  if (timestamp) {
+    const date = new Date(data.datetime_stamp);
+    timestamp.textContent = Number.isNaN(date.getTime())
+      ? (data.datetime_stamp || "")
+      : date.toLocaleString();
+  }
 }
 
 function renderSessionView(data, container, openStates = []) {
   initializeDragAndDrop(container);
   container.replaceChildren();
 
-  if (data.length === 0) {
+  if (data.windows.length === 0) {
     container.append(createMessage("No session windows found."));
     return;
   }
 
-  data.forEach((session, index) => {
+  data.windows.forEach((session, index) => {
     const card = document.createElement("details");
     card.className = "session-card";
     card.open = openStates[index] ?? true;
 
     const heading = document.createElement("summary");
-    const windowLabel = session?.windowId == null
-      ? `Window ${index + 1}`
-      : `Window ${session.windowId}`;
+    const windowLabel = session?.name || `Window ${index + 1}`;
     const tabs = Array.isArray(session?.tabs) ? session.tabs : [];
-    heading.textContent = `${windowLabel} (${tabs.length} tabs)`;
+    const title = document.createElement("span");
+    title.className = "session-card-title";
+    title.textContent = windowLabel;
+    heading.append(title);
+
+    const tabCount = document.createElement("span");
+    tabCount.className = "session-card-tab-count";
+    tabCount.textContent = `(${tabs.length} tabs)`;
+    heading.append(tabCount);
+
+    const renameButton = document.createElement("button");
+    renameButton.className = "session-window-rename";
+    renameButton.type = "button";
+    renameButton.dataset.sessionIndex = index;
+    renameButton.setAttribute("aria-label", `Rename ${windowLabel}`);
+    renameButton.title = "Rename window";
+    renameButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m11.5 2.5 2 2M2 14l3.5-.8L13.7 5a1.4 1.4 0 0 0-2-2L3.5 11.2 2 14Z"></path></svg>';
+    heading.append(renameButton);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "session-window-delete";
+    deleteButton.type = "button";
+    deleteButton.dataset.sessionIndex = index;
+    deleteButton.setAttribute("aria-label", `Delete ${windowLabel}`);
+    deleteButton.title = "Delete window";
+    deleteButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4m2.5 0-.7 9H4.2l-.7-9M6.5 6.5v4m3-4v4"></path></svg>';
+    heading.append(deleteButton);
     card.append(heading);
 
     const cardContent = document.createElement("div");
@@ -55,6 +97,150 @@ function renderSessionView(data, container, openStates = []) {
     card.append(cardContent);
     container.append(card);
   });
+}
+
+function initializeCardControls() {
+  const dialog = document.getElementById("deleteWindowDialog");
+  dialog?.addEventListener("close", () => {
+    if (dialog.returnValue === "delete" && pendingWindowDeleteIndex !== null) {
+      deleteWindow(pendingWindowDeleteIndex);
+    }
+    pendingWindowDeleteIndex = null;
+  });
+
+  document.querySelectorAll(".session-pane").forEach((pane) => {
+    pane.addEventListener("click", (event) => {
+      const button = event.target.closest(".session-pane-control");
+      if (!button || !pane.contains(button)) {
+        return;
+      }
+
+      if (button.dataset.action === "add-window") {
+        addWindow();
+        return;
+      }
+
+      const shouldOpen = button.dataset.action === "open-all";
+      pane.querySelectorAll(".session-card").forEach((card) => {
+        card.open = shouldOpen;
+      });
+    });
+  });
+}
+
+function initializeSaveControls() {
+  document.getElementById("btnSaveSession")?.addEventListener("click", () => {
+    saveSession(false);
+  });
+  document.getElementById("btnSaveSessionAs")?.addEventListener("click", () => {
+    saveSession(true);
+  });
+}
+
+async function saveSession(saveAs) {
+  const status = document.getElementById("sessionSaveStatus");
+  if (!DRE?.SessionRepository) {
+    setSaveStatus("Session storage is unavailable.", true);
+    return;
+  }
+
+  try {
+    if (status) {
+      status.textContent = saveAs ? "Saving a copy..." : "Saving...";
+      status.classList.remove("is-error");
+    }
+    if (saveAs) {
+      await DRE.SessionRepository.saveAs(sessionData);
+      setSaveStatus("Session copy saved.");
+    } else {
+      await DRE.SessionRepository.save(sessionData);
+      setSaveStatus("Session saved.");
+    }
+  } catch (error) {
+    console.error("Failed to save session:", error);
+    setSaveStatus(`Failed to save session: ${error.message}`, true);
+  }
+}
+
+function setSaveStatus(message, isError = false) {
+  const status = document.getElementById("sessionSaveStatus");
+  if (!status) {
+    return;
+  }
+
+  status.textContent = message;
+  status.classList.toggle("is-error", isError);
+}
+
+function addWindow() {
+  const existingNames = new Set(
+    sessionData.windows.map((sessionWindow) => sessionWindow.name?.trim().toLocaleLowerCase())
+  );
+  const baseName = "New window";
+  let name = baseName;
+  let suffix = 2;
+
+  while (existingNames.has(name.toLocaleLowerCase())) {
+    name = `${baseName} (${suffix})`;
+    suffix += 1;
+  }
+
+  sessionData.windows.push({ name, tabs: [] });
+  renderAllSessionViews();
+}
+
+function renameWindow(sessionIndex) {
+  const sessionWindow = sessionData.windows[sessionIndex];
+  if (!sessionWindow) {
+    return;
+  }
+
+  const currentName = sessionWindow.name || `Window ${sessionIndex + 1}`;
+  const newName = window.prompt("Enter a name for this window:", currentName);
+  if (newName === null) {
+    return;
+  }
+
+  const trimmedName = newName.trim();
+  if (!trimmedName) {
+    return;
+  }
+
+  sessionWindow.name = trimmedName;
+  renderAllSessionViews();
+}
+
+function requestDeleteWindow(sessionIndex) {
+  const sessionWindow = sessionData.windows[sessionIndex];
+  if (!sessionWindow) {
+    return;
+  }
+
+  const tabs = Array.isArray(sessionWindow.tabs) ? sessionWindow.tabs : [];
+  if (tabs.length === 0) {
+    deleteWindow(sessionIndex);
+    return;
+  }
+
+  const dialog = document.getElementById("deleteWindowDialog");
+  const message = document.getElementById("deleteWindowMessage");
+  if (!dialog || !message) {
+    throw new Error("Window delete confirmation dialog is unavailable.");
+  }
+
+  pendingWindowDeleteIndex = sessionIndex;
+  message.textContent = "Are you sure you want delete the window?";
+  dialog.returnValue = "";
+  dialog.showModal();
+}
+
+function deleteWindow(sessionIndex) {
+  if (!Number.isInteger(sessionIndex) || sessionIndex < 0 || sessionIndex >= sessionData.windows.length) {
+    return;
+  }
+
+  sessionData.windows.splice(sessionIndex, 1);
+  renderAllSessionViews();
 }
 
 function createTabItem(tab, sessionIndex, tabIndex) {
@@ -112,6 +298,22 @@ function initializeDragAndDrop(container) {
   initializedDropContainers.add(container);
 
   container.addEventListener("click", (event) => {
+    const renameButton = event.target.closest(".session-window-rename");
+    if (renameButton && container.contains(renameButton)) {
+      event.preventDefault();
+      event.stopPropagation();
+      renameWindow(Number(renameButton.dataset.sessionIndex));
+      return;
+    }
+
+    const deleteWindowButton = event.target.closest(".session-window-delete");
+    if (deleteWindowButton && container.contains(deleteWindowButton)) {
+      event.preventDefault();
+      event.stopPropagation();
+      requestDeleteWindow(Number(deleteWindowButton.dataset.sessionIndex));
+      return;
+    }
+
     const button = event.target.closest(".session-tab-delete");
     if (!button || !container.contains(button)) {
       return;
@@ -215,8 +417,8 @@ function getDropTarget(target, container, clientY) {
 }
 
 function moveTab(source, target) {
-  const sourceTabs = sessionData[source.sessionIndex]?.tabs;
-  const destinationSession = sessionData[target.sessionIndex];
+  const sourceTabs = sessionData.windows[source.sessionIndex]?.tabs;
+  const destinationSession = sessionData.windows[target.sessionIndex];
   if (!Array.isArray(sourceTabs) || !destinationSession) {
     return;
   }
@@ -240,7 +442,7 @@ function moveTab(source, target) {
 }
 
 function removeTab(target) {
-  const tabs = sessionData[target.sessionIndex]?.tabs;
+  const tabs = sessionData.windows[target.sessionIndex]?.tabs;
   if (!Array.isArray(tabs) || !Number.isInteger(target.tabIndex)
       || target.tabIndex < 0 || target.tabIndex >= tabs.length) {
     return;
@@ -309,11 +511,17 @@ function createMessage(text, isError = false) {
 async function loadExampleSession() {
   const containers = getSessionContainers();
   try {
-    const response = await fetch(chrome.runtime.getURL("session-example.json"));
-    if (!response.ok) {
-      throw new Error(`Could not load session data (${response.status}).`);
+    if (!DRE?.SessionRepository) {
+      throw new Error("Session storage is unavailable.");
     }
-    const data = await response.json();
+    let data = await DRE.SessionRepository.load();
+    if (!data || !Array.isArray(data.windows)) {
+      const response = await fetch(chrome.runtime.getURL("session-example.json"));
+      if (!response.ok) {
+        throw new Error(`Could not load session data (${response.status}).`);
+      }
+      data = await response.json();
+    }
     renderSessionData(data);
   } catch (error) {
     console.error("Failed to load session data:", error);
@@ -325,4 +533,6 @@ async function loadExampleSession() {
   }
 }
 
+initializeCardControls();
+initializeSaveControls();
 loadExampleSession();

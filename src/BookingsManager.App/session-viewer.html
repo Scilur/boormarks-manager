@@ -8,16 +8,77 @@
 </head>
 <body>
   <main class="session-viewer">
-    <h1>Session</h1>
+    <header class="session-header">
+      <div class="session-heading">
+        <h1 id="sessionTitle">Session</h1>
+        <div class="session-save-actions">
+          <button id="btnSaveSession" class="session-save-button" type="button">Save</button>
+          <button id="btnSaveSessionAs" class="session-save-button" type="button">Save As</button>
+        </div>
+      </div>
+      <p id="sessionTimestamp" class="session-timestamp"></p>
+      <p id="sessionSaveStatus" class="session-save-status" role="status" aria-live="polite"></p>
+    </header>
     <div class="session-panes">
       <section class="session-pane" aria-label="Left session view">
+        <div class="session-pane-toolbar">
+          <button class="session-pane-control" type="button" data-action="collapse-all"
+            title="Collapse all" aria-label="Collapse all cards">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 10 5-5 5 5M3 14l5-5 5 5"></path>
+            </svg>
+          </button>
+          <button class="session-pane-control" type="button" data-action="open-all"
+            title="Open all" aria-label="Open all cards">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 6 5 5 5-5M3 2l5 5 5-5"></path>
+            </svg>
+          </button>
+          <button class="session-pane-control" type="button" data-action="add-window"
+            title="Add window" aria-label="Add a new window">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10"></path>
+            </svg>
+          </button>
+        </div>
         <div id="sessionContentLeft" class="session-pane-content" aria-live="polite"></div>
       </section>
       <section class="session-pane" aria-label="Right session view">
+        <div class="session-pane-toolbar">
+          <button class="session-pane-control" type="button" data-action="collapse-all"
+            title="Collapse all" aria-label="Collapse all cards">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 10 5-5 5 5M3 14l5-5 5 5"></path>
+            </svg>
+          </button>
+          <button class="session-pane-control" type="button" data-action="open-all"
+            title="Open all" aria-label="Open all cards">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 6 5 5 5-5M3 2l5 5 5-5"></path>
+            </svg>
+          </button>
+          <button class="session-pane-control" type="button" data-action="add-window"
+            title="Add window" aria-label="Add a new window">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10"></path>
+            </svg>
+          </button>
+        </div>
         <div id="sessionContentRight" class="session-pane-content" aria-live="polite"></div>
       </section>
     </div>
   </main>
+  <dialog id="deleteWindowDialog" class="session-confirm-dialog" aria-labelledby="deleteWindowTitle">
+    <form method="dialog">
+      <h2 id="deleteWindowTitle">Delete window?</h2>
+      <p id="deleteWindowMessage"></p>
+      <div class="session-confirm-actions">
+        <button type="submit" value="cancel" class="session-confirm-cancel">Cancel</button>
+        <button type="submit" value="delete" class="session-confirm-delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="modules/session-repository.js"></script>
   <script src="session-viewer.js"></script>
 </body>
 </html>
