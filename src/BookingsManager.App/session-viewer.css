@@ -59,6 +59,11 @@ h1 {
   color: #0b5ed7;
 }
 
+.session-save-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .session-timestamp {
   margin: 4px 0 16px;
   color: #737d89;
@@ -174,13 +179,21 @@ h1 {
   font-weight: 400;
 }
 
-.session-window-rename {
+.session-window-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.session-window-bookmark,
+.session-window-rename,
+.session-window-delete {
   display: inline-grid;
   flex: 0 0 26px;
   width: 26px;
   height: 26px;
   place-items: center;
-  margin-left: auto;
   padding: 5px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -196,6 +209,21 @@ h1 {
   color: #0b5ed7;
 }
 
+.session-window-bookmark:hover,
+.session-window-bookmark:focus-visible {
+  border-color: #b6dfc2;
+  background: #e7f5eb;
+  color: #237a3b;
+}
+
+.session-window-delete:hover,
+.session-window-delete:focus-visible {
+  border-color: #f1aeb5;
+  background: #f8d7da;
+  color: #b02a37;
+}
+
+.session-window-bookmark svg,
 .session-window-rename svg {
   width: 15px;
   height: 15px;
@@ -204,27 +232,6 @@ h1 {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.4;
-}
-
-.session-window-delete {
-  display: inline-grid;
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  padding: 5px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
-  color: #66717d;
-  cursor: pointer;
-}
-
-.session-window-delete:hover,
-.session-window-delete:focus-visible {
-  border-color: #f1aeb5;
-  background: #f8d7da;
-  color: #b02a37;
 }
 
 .session-window-delete svg {

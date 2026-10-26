@@ -64,6 +64,18 @@ function renderSessionView(data, container, openStates = []) {
     tabCount.textContent = `(${tabs.length} tabs)`;
     heading.append(tabCount);
 
+    const actions = document.createElement("span");
+    actions.className = "session-window-actions";
+
+    const bookmarkButton = document.createElement("button");
+    bookmarkButton.className = "session-window-bookmark";
+    bookmarkButton.type = "button";
+    bookmarkButton.dataset.sessionIndex = index;
+    bookmarkButton.setAttribute("aria-label", `Bookmark ${windowLabel}`);
+    bookmarkButton.title = "Bookmark window";
+    bookmarkButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h9v11l-4.5-3-4.5 3v-11Z"></path></svg>';
+    actions.append(bookmarkButton);
+
     const renameButton = document.createElement("button");
     renameButton.className = "session-window-rename";
     renameButton.type = "button";
@@ -71,7 +83,7 @@ function renderSessionView(data, container, openStates = []) {
     renameButton.setAttribute("aria-label", `Rename ${windowLabel}`);
     renameButton.title = "Rename window";
     renameButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m11.5 2.5 2 2M2 14l3.5-.8L13.7 5a1.4 1.4 0 0 0-2-2L3.5 11.2 2 14Z"></path></svg>';
-    heading.append(renameButton);
+    actions.append(renameButton);
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "session-window-delete";
@@ -80,7 +92,8 @@ function renderSessionView(data, container, openStates = []) {
     deleteButton.setAttribute("aria-label", `Delete ${windowLabel}`);
     deleteButton.title = "Delete window";
     deleteButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4m2.5 0-.7 9H4.2l-.7-9M6.5 6.5v4m3-4v4"></path></svg>';
-    heading.append(deleteButton);
+    actions.append(deleteButton);
+    heading.append(actions);
     card.append(heading);
 
     const cardContent = document.createElement("div");
@@ -129,6 +142,9 @@ function initializeCardControls() {
 }
 
 function initializeSaveControls() {
+  document.getElementById("btnBookmarkAll")?.addEventListener("click", () => {
+    bookmarkAllWindows();
+  });
   document.getElementById("btnSaveSession")?.addEventListener("click", () => {
     saveSession(false);
   });
@@ -298,6 +314,14 @@ function initializeDragAndDrop(container) {
   initializedDropContainers.add(container);
 
   container.addEventListener("click", (event) => {
+    const bookmarkButton = event.target.closest(".session-window-bookmark");
+    if (bookmarkButton && container.contains(bookmarkButton)) {
+      event.preventDefault();
+      event.stopPropagation();
+      bookmarkWindow(Number(bookmarkButton.dataset.sessionIndex));
+      return;
+    }
+
     const renameButton = event.target.closest(".session-window-rename");
     if (renameButton && container.contains(renameButton)) {
       event.preventDefault();
@@ -378,6 +402,65 @@ function initializeDragAndDrop(container) {
     draggedTab = null;
     clearCurrentDropTarget();
   });
+}
+
+async function bookmarkWindow(sessionIndex) {
+  const sessionWindow = sessionData.windows[sessionIndex];
+  if (!sessionWindow) {
+    return;
+  }
+
+  setSaveStatus("Saving window bookmarks...");
+  try {
+    const result = await saveWindowBookmarks(sessionWindow);
+    setSaveStatus(`Saved ${result.bookmarkCount} bookmarks to ${result.path}.`);
+  } catch (error) {
+    console.error("Failed to save window bookmarks:", error);
+    setSaveStatus(`Failed to save bookmarks: ${error.message}`, true);
+  }
+}
+
+async function bookmarkAllWindows() {
+  if (!DRE?.BookmarkRepository) {
+    setSaveStatus("Bookmark service is unavailable.", true);
+    return;
+  }
+
+  const button = document.getElementById("btnBookmarkAll");
+  if (button?.disabled) {
+    return;
+  }
+  if (button) {
+    button.disabled = true;
+  }
+
+  let savedWindowCount = 0;
+  try {
+    for (const sessionWindow of sessionData.windows) {
+      setSaveStatus(`Saving bookmarks for window ${savedWindowCount + 1} of ${sessionData.windows.length}...`);
+      await saveWindowBookmarks(sessionWindow);
+      savedWindowCount += 1;
+    }
+    setSaveStatus(`Saved bookmarks for all ${savedWindowCount} windows.`);
+  } catch (error) {
+    console.error("Failed to save bookmarks for all windows:", error);
+    setSaveStatus(
+      `Saved ${savedWindowCount} of ${sessionData.windows.length} windows. Failed: ${error.message}`,
+      true
+    );
+  } finally {
+    if (button) {
+      button.disabled = false;
+    }
+  }
+}
+
+async function saveWindowBookmarks(sessionWindow) {
+  if (!DRE?.BookmarkRepository) {
+    throw new Error("Bookmark service is unavailable.");
+  }
+
+  return DRE.BookmarkRepository.saveWindow(sessionWindow);
 }
 
 function getDropTarget(target, container, clientY) {
