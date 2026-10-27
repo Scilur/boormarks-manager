@@ -10,6 +10,9 @@
     "tabs",
     "bookmarks"
   ],
+  "host_permissions": [
+    "http://localhost:6975/*"
+  ],
   "action": {
     "default_popup": "popup.html"
   },

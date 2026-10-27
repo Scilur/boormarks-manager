@@ -345,6 +345,42 @@ h1 {
   flex: 1 1 auto;
 }
 
+.session-tab-download {
+  display: inline-grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: #66717d;
+  cursor: pointer;
+}
+
+.session-tab-download:hover,
+.session-tab-download:focus-visible {
+  border-color: #b6dfc2;
+  background: #e7f5eb;
+  color: #237a3b;
+}
+
+.session-tab-download:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.session-tab-download svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
 .session-tab-delete {
   flex: 0 0 24px;
   width: 24px;

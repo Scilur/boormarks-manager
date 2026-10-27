@@ -1,89 +1,56 @@
 var DRE = DRE || {};
 DRE.SessionManager = DRE.SessionManager || {};
 
-
 (function (context) {
-    const api = 'http://localhost:6975';
+  const api = "http://localhost:6975";
 
-    async function sendToDownloader(url) {
-        window.open('hitomi://' + url);
+  async function getTypes(url) {
+    if (typeof url !== "string" || url.length === 0) {
+      throw new TypeError("A URL is required to check downloader support.");
     }
 
-    async function getTypes() {
-        await chrome.tabs.query(
-            { active: true, currentWindow: true }, 
-            async (tabs) => {
-                const response = await fetch(api + '/types', {
-                    method: 'POST',
-                    body: JSON.stringify({ input: tabs[0].url }),
-                });
-                if (response.status === 200) {
-                    const data = await response.json();
-                    if (tabs[0].url) {
-                        if (data['types'].length === 0) {
-                            return false;
-                        }
-                        return true;
-                    }
-                }
-            }
-        );
-    };
+    const response = await postJson("/types", { input: url });
+    const data = await response.json();
+    if (!Array.isArray(data.types)) {
+      throw new Error("Downloader returned an invalid types response.");
+    }
 
-    async function download(url) {
-        const response = await fetch (
-            api + '/download', 
-            {
-                method: 'POST',
-                body: JSON.stringify({ input: url }),
-            }
-        );
-        const isSuccess = response.status === 200;
-        return isSuccess;
-    };
+    return data.types;
+  }
 
-    async function updateDownloaderCookies() {
+  async function download(url) {
+    if (typeof url !== "string" || url.length === 0) {
+      throw new TypeError("A URL is required to create a download task.");
+    }
 
-    chrome.cookies.getAll(
-        { url: url }, 
-        async (cookies) => {
-            const parsed = [];
-            cookies.forEach((cookie) => {
-                parsed.push({
-                    domain: cookie.domain,
-                    expires: cookie.expirationDate,
-                    name: cookie.name,
-                    value: cookie.value,
-                    path: cookie.path,
-                });
-            });
+    await postJson("/download", { input: url });
+    return true;
+  }
 
-            const response = await fetch(api + '/update_cookies', {
-                method: 'POST',
-                body: JSON.stringify({ cookies: parsed }),
-            });
+  async function postJson(path, payload) {
+    let response;
+    try {
+      response = await fetch(`${api}${path}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (error) {
+      throw new Error(`Could not connect to Hitomi Downloader at ${api}: ${error.message}`);
+    }
 
-            if (response.status === 200) {
-                return true;
-            } else {
-                console.log(`err: ${response.status}`);
-                console.log(`resp: ${JSON.stringify(await response.text())}`);
-                return false;
-            }
-        });
-    };
+    if (!response.ok) {
+      const details = await response.text();
+      const suffix = details ? `: ${details}` : "";
+      throw new Error(`Hitomi Downloader returned HTTP ${response.status}${suffix}`);
+    }
 
-  
-    // Public functions
-    context.getTypes = getTypes;
-    context.download = download;
-    context.updateDownloaderCookies = updateDownloaderCookies;
+    return response;
+  }
+
+  context.getTypes = getTypes;
+  context.download = download;
+  context.sendToDownloader = download;
 })(DRE.SessionManager);
-
-
-
-
-
-
-
-

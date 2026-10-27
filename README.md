@@ -20,6 +20,9 @@ name is synchronized across both panes.
 Use the bookmark button to save all links from a window under
 `Bookmarks bar/yyyy/MM/yyyy-MM-dd-xxxxxxx`; missing folders are created
 automatically.
+YouTube links also have a download button that sends the URL to the local
+Hitomi Downloader API at `http://localhost:6975`. The downloader must be
+running and expose the `/download` endpoint.
 If Chrome reports that the Bookmarks API is unavailable, reload the extension
 at `chrome://extensions` and grant the `bookmarks` permission.
 Use the trash button to remove a window. Empty windows are deleted immediately;

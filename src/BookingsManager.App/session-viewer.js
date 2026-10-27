@@ -294,6 +294,17 @@ function createTabItem(tab, sessionIndex, tabIndex) {
     item.append(label);
   }
 
+  if (isYouTubeUrl(url)) {
+    const downloadButton = document.createElement("button");
+    downloadButton.className = "session-tab-download";
+    downloadButton.type = "button";
+    downloadButton.dataset.url = url;
+    downloadButton.setAttribute("aria-label", `Send ${title} to Hitomi Downloader`);
+    downloadButton.title = "Download with Hitomi Downloader";
+    downloadButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7m-3-3 3 3 3-3M3 11v2h10v-2"></path></svg>';
+    item.append(downloadButton);
+  }
+
   const deleteButton = document.createElement("button");
   deleteButton.className = "session-tab-delete";
   deleteButton.type = "button";
@@ -307,6 +318,39 @@ function createTabItem(tab, sessionIndex, tabIndex) {
   return item;
 }
 
+function isYouTubeUrl(value) {
+  try {
+    const url = new URL(value);
+    const hostname = url.hostname.toLowerCase();
+    return (url.protocol === "https:" || url.protocol === "http:")
+      && (hostname === "youtu.be"
+        || hostname === "youtube.com"
+        || hostname.endsWith(".youtube.com"));
+  } catch {
+    return false;
+  }
+}
+
+async function downloadTab(button) {
+  const url = button.dataset.url;
+  if (!DRE?.SessionManager?.download) {
+    setSaveStatus("Hitomi Downloader service is unavailable.", true);
+    return;
+  }
+
+  button.disabled = true;
+  setSaveStatus("Sending video to Hitomi Downloader...");
+  try {
+    await DRE.SessionManager.download(url);
+    setSaveStatus("Video sent to Hitomi Downloader.");
+  } catch (error) {
+    console.error("Failed to send video to Hitomi Downloader:", error);
+    setSaveStatus(`Failed to send video: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function initializeDragAndDrop(container) {
   if (initializedDropContainers.has(container)) {
     return;
@@ -314,6 +358,14 @@ function initializeDragAndDrop(container) {
   initializedDropContainers.add(container);
 
   container.addEventListener("click", (event) => {
+    const downloadButton = event.target.closest(".session-tab-download");
+    if (downloadButton && container.contains(downloadButton)) {
+      event.preventDefault();
+      event.stopPropagation();
+      downloadTab(downloadButton);
+      return;
+    }
+
     const bookmarkButton = event.target.closest(".session-window-bookmark");
     if (bookmarkButton && container.contains(bookmarkButton)) {
       event.preventDefault();
