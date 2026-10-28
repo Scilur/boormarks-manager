@@ -4,6 +4,7 @@ let currentDropTarget = null;
 let pendingWindowDeleteIndex = null;
 let queuedDownloadUrls = new Set();
 let bookmarkTreeRequestId = 0;
+const BOOKMARK_TREE_STATE_STORAGE_KEY = "bookmarkTreeExpandedPaths";
 const initializedDropContainers = new WeakSet();
 
 function getSessionContainers() {
@@ -217,6 +218,14 @@ async function loadBookmarkFolderTree() {
       return;
     }
 
+    const storedTreeState = await chrome.storage.local.get(BOOKMARK_TREE_STATE_STORAGE_KEY);
+    if (requestId !== bookmarkTreeRequestId) {
+      return;
+    }
+    const expandedFolderPaths = Array.isArray(storedTreeState[BOOKMARK_TREE_STATE_STORAGE_KEY])
+      ? new Set(storedTreeState[BOOKMARK_TREE_STATE_STORAGE_KEY])
+      : null;
+
     const rootList = document.createElement("ul");
     rootList.className = "bookmark-folder-list bookmark-folder-tree";
     rootList.setAttribute("aria-label", "Bookmarks folders");
@@ -225,13 +234,39 @@ async function loadBookmarkFolderTree() {
         "Bookmarks bar",
         "Bookmarks bar\\",
         "",
-        subfolders
+        subfolders,
+        expandedFolderPaths
       )
     );
+    const actions = document.createElement("div");
+    actions.className = "bookmark-tree-actions";
+    const saveStateButton = document.createElement("button");
+    saveStateButton.className = "bookmark-tree-save-button";
+    saveStateButton.type = "button";
+    saveStateButton.textContent = "Save Tree State";
+    saveStateButton.addEventListener("click", async () => {
+      saveStateButton.disabled = true;
+      try {
+        const expandedPaths = Array.from(
+          treeCard.querySelectorAll(".bookmark-folder-details[open] > summary .bookmark-folder-name"),
+          (folderName) => folderName.dataset.bookmarkPath
+        );
+        await chrome.storage.local.set({
+          [BOOKMARK_TREE_STATE_STORAGE_KEY]: expandedPaths
+        });
+        setSaveStatus("Bookmark tree state saved.");
+      } catch (error) {
+        console.error("Failed to save bookmark tree state:", error);
+        setSaveStatus(`Failed to save bookmark tree state: ${error.message}`, true);
+      } finally {
+        saveStateButton.disabled = false;
+      }
+    });
+    actions.append(saveStateButton);
     const treeCard = document.createElement("div");
     treeCard.className = "bookmark-tree-card";
     treeCard.append(rootList);
-    container.replaceChildren(treeCard);
+    container.replaceChildren(actions, treeCard);
   } catch (error) {
     if (requestId !== bookmarkTreeRequestId) {
       return;
@@ -243,7 +278,13 @@ async function loadBookmarkFolderTree() {
   }
 }
 
-function createBookmarkFolderNode(name, path, parentPath, subfolders) {
+function createBookmarkFolderNode(
+  name,
+  path,
+  parentPath,
+  subfolders,
+  expandedFolderPaths = null
+) {
   const item = document.createElement("li");
   item.className = "bookmark-folder-node";
 
@@ -260,9 +301,27 @@ function createBookmarkFolderNode(name, path, parentPath, subfolders) {
 
   const details = document.createElement("details");
   details.className = "bookmark-folder-details";
-  details.open = parentPath === "";
+  details.open = expandedFolderPaths
+    ? expandedFolderPaths.has(path)
+    : parentPath === "";
   const summary = document.createElement("summary");
-  summary.append(folderTarget);
+  const toggle = document.createElement("span");
+  toggle.className = "bookmark-folder-toggle";
+  toggle.setAttribute("aria-hidden", "true");
+  folderTarget.classList.add("bookmark-folder-name");
+  summary.append(toggle, folderTarget);
+  summary.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (event.target.closest(".bookmark-folder-toggle, .bookmark-folder-name")) {
+      details.open = !details.open;
+    }
+  });
+  summary.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      details.open = !details.open;
+    }
+  });
   details.append(summary);
 
   const childList = document.createElement("ul");
@@ -274,7 +333,8 @@ function createBookmarkFolderNode(name, path, parentPath, subfolders) {
         folder.name,
         childPath,
         folder.parentPath,
-        folder.subfolders
+        folder.subfolders,
+        expandedFolderPaths
       )
     );
   });

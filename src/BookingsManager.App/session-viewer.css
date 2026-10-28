@@ -199,10 +199,46 @@ h1 {
   min-height: 0;
 }
 
+.bookmark-tree-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+
+.bookmark-tree-save-button {
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid #cbd3dc;
+  border-radius: 5px;
+  background: #fff;
+  color: #46515d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.bookmark-tree-save-button:hover,
+.bookmark-tree-save-button:focus-visible {
+  border-color: #0b5ed7;
+  background: #e8f1ff;
+  color: #0b5ed7;
+}
+
+.bookmark-tree-save-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .bookmark-folder-list {
   margin: 0;
   padding-left: 22px;
   list-style: none;
+}
+
+.bookmark-folder-details[open] > .bookmark-folder-list {
+  margin-left: 8px;
+  border-left: 1px solid #cbd3dc;
 }
 
 .bookmark-folder-tree {
@@ -228,10 +264,55 @@ h1 {
 }
 
 .bookmark-folder-details > summary {
-  display: list-item;
+  display: flex;
+  align-items: center;
   width: 100%;
   cursor: pointer;
-  list-style-position: outside;
+  list-style: none;
+}
+
+.bookmark-folder-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.bookmark-folder-details > summary::marker {
+  content: "";
+}
+
+.bookmark-folder-details > summary:hover {
+  background: #e8f1ff;
+}
+
+.bookmark-folder-toggle {
+  display: inline-grid;
+  width: 16px;
+  height: 100%;
+  flex: 0 0 16px;
+  place-items: center;
+  margin-right: 4px;
+}
+
+.bookmark-folder-toggle::before {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #34404d;
+  content: "";
+  transition: transform 0.12s ease;
+}
+
+.bookmark-folder-details[open] > summary .bookmark-folder-toggle::before {
+  transform: rotate(90deg);
+}
+
+.bookmark-folder-details > summary .bookmark-folder-name {
+  display: inline-block;
+  min-width: 0;
+}
+
+.bookmark-folder-details > summary .bookmark-folder-name:hover {
+  text-decoration: underline;
 }
 
 .bookmark-folder-target {
