@@ -186,6 +186,56 @@ h1 {
   min-height: 100%;
 }
 
+.bookmark-folder-list {
+  margin: 0;
+  padding-left: 22px;
+  list-style: none;
+}
+
+.bookmark-folder-tree {
+  padding-left: 16px;
+}
+
+.bookmark-tree-card {
+  margin-bottom: 14px;
+  padding: 8px 18px 14px;
+  overflow: hidden;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 5%);
+}
+
+.bookmark-folder-node {
+  min-width: 0;
+  margin: 3px 0;
+}
+
+.bookmark-folder-details > summary {
+  display: list-item;
+  width: 100%;
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.bookmark-folder-target {
+  display: block;
+  min-width: 140px;
+  padding: 15px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #34404d;
+}
+
+.bookmark-folder-target:hover,
+.bookmark-folder-details > summary:hover .bookmark-folder-target {
+  background: #e8f1ff;
+}
+
+.bookmark-folder-target[data-bookmark-path] {
+  cursor: default;
+}
+
 .session-card {
   margin-bottom: 14px;
   overflow: hidden;

@@ -122,5 +122,44 @@ DRE.BookmarkRepository = DRE.BookmarkRepository || {};
     return `${datePrefix}${String(sequence).padStart(7, "0")}`;
   }
 
+  async function getSubfolderTree(parentPath) {
+    await ensureBookmarksPermission();
+    if (typeof parentPath !== "string" || !parentPath.trim()) {
+      throw new TypeError("Folder path must be a non-empty string.");
+    }
+
+    const pathSegments = parentPath.split("\\").filter(Boolean);
+    const [treeRoot] = await chrome.bookmarks.getTree();
+    const roots = treeRoot?.children || [];
+    let folder = roots.find((node) => node.title === pathSegments[0])
+      || (pathSegments[0] === "Bookmarks bar"
+        ? roots.find((node) => node.id === "1")
+        : null);
+    if (!folder) {
+      throw new Error(`Bookmark folder not found: ${pathSegments[0]}`);
+    }
+
+    for (const segment of pathSegments.slice(1)) {
+      const children = await chrome.bookmarks.getChildren(folder.id);
+      folder = children.find((node) => !node.url && node.title === segment);
+      if (!folder) {
+        throw new Error(`Bookmark folder not found: ${parentPath}`);
+      }
+    }
+
+    return collectSubfolders(folder, `${pathSegments.join("\\")}\\`);
+  }
+
+  async function collectSubfolders(folder, parentPath) {
+    const children = await chrome.bookmarks.getChildren(folder.id);
+    const folders = children.filter((node) => !node.url);
+    return Promise.all(folders.map(async (child) => ({
+      parentPath,
+      name: child.title,
+      subfolders: await collectSubfolders(child, `${parentPath}${child.title}\\`)
+    })));
+  }
+
   context.saveWindow = saveWindow;
+  context.getSubfolderTree = getSubfolderTree;
 })(DRE.BookmarkRepository);

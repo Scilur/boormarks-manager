@@ -3,6 +3,7 @@ let draggedTab = null;
 let currentDropTarget = null;
 let pendingWindowDeleteIndex = null;
 let queuedDownloadUrls = new Set();
+let bookmarkTreeRequestId = 0;
 const initializedDropContainers = new WeakSet();
 
 function getSessionContainers() {
@@ -163,6 +164,9 @@ function initializeRightPaneModeControls() {
     }
 
     setRightPaneMode(button.dataset.rightPaneMode);
+    if (button.dataset.rightPaneMode === "bookmarks") {
+      loadBookmarkFolderTree();
+    }
   });
 }
 
@@ -179,6 +183,10 @@ function setRightPaneMode(mode) {
     return;
   }
 
+  if (mode !== "bookmarks") {
+    bookmarkTreeRequestId += 1;
+  }
+
   panes.dataset.rightPaneMode = mode;
   rightPane.dataset.contentMode = mode;
   sessionContent.hidden = mode === "bookmarks";
@@ -189,6 +197,90 @@ function setRightPaneMode(mode) {
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
+}
+
+async function loadBookmarkFolderTree() {
+  const container = document.getElementById("bookmarksContentRight");
+  if (!container) {
+    return;
+  }
+
+  const requestId = ++bookmarkTreeRequestId;
+  container.replaceChildren(createMessage("Loading bookmark folders..."));
+  try {
+    if (!DRE?.BookmarkRepository?.getSubfolderTree) {
+      throw new Error("Bookmark repository is unavailable.");
+    }
+
+    const subfolders = await DRE.BookmarkRepository.getSubfolderTree("Bookmarks bar\\");
+    if (requestId !== bookmarkTreeRequestId) {
+      return;
+    }
+
+    const rootList = document.createElement("ul");
+    rootList.className = "bookmark-folder-list bookmark-folder-tree";
+    rootList.setAttribute("aria-label", "Bookmarks folders");
+    rootList.append(
+      createBookmarkFolderNode(
+        "Bookmarks bar",
+        "Bookmarks bar\\",
+        "",
+        subfolders
+      )
+    );
+    const treeCard = document.createElement("div");
+    treeCard.className = "bookmark-tree-card";
+    treeCard.append(rootList);
+    container.replaceChildren(treeCard);
+  } catch (error) {
+    if (requestId !== bookmarkTreeRequestId) {
+      return;
+    }
+    console.error("Failed to load bookmark folders:", error);
+    container.replaceChildren(
+      createMessage(`Failed to load bookmark folders: ${error.message}`, true)
+    );
+  }
+}
+
+function createBookmarkFolderNode(name, path, parentPath, subfolders) {
+  const item = document.createElement("li");
+  item.className = "bookmark-folder-node";
+
+  const folderTarget = document.createElement("span");
+  folderTarget.className = "bookmark-folder-target";
+  folderTarget.dataset.bookmarkPath = path;
+  folderTarget.dataset.bookmarkParentPath = parentPath;
+  folderTarget.textContent = name;
+
+  if (subfolders.length === 0) {
+    item.append(folderTarget);
+    return item;
+  }
+
+  const details = document.createElement("details");
+  details.className = "bookmark-folder-details";
+  details.open = parentPath === "";
+  const summary = document.createElement("summary");
+  summary.append(folderTarget);
+  details.append(summary);
+
+  const childList = document.createElement("ul");
+  childList.className = "bookmark-folder-list";
+  subfolders.forEach((folder) => {
+    const childPath = `${folder.parentPath}${folder.name}\\`;
+    childList.append(
+      createBookmarkFolderNode(
+        folder.name,
+        childPath,
+        folder.parentPath,
+        folder.subfolders
+      )
+    );
+  });
+  details.append(childList);
+  item.append(details);
+  return item;
 }
 
 async function saveSession(saveAs) {
