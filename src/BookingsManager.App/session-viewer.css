@@ -41,6 +41,32 @@ h1 {
   gap: 8px;
 }
 
+.session-mode-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.session-mode-button {
+  padding: 5px 10px;
+  border: 1px solid #cbd3dc;
+  border-radius: 5px;
+  background: #fff;
+  color: #46515d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.session-mode-button:hover,
+.session-mode-button:focus-visible,
+.session-mode-button.is-active {
+  border-color: #0b5ed7;
+  background: #e8f1ff;
+  color: #0b5ed7;
+}
+
 .session-save-button {
   padding: 7px 12px;
   border: 1px solid #cbd3dc;
@@ -87,6 +113,18 @@ h1 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   min-height: 0;
+}
+
+.session-panes[data-right-pane-mode="empty"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.session-panes[data-right-pane-mode="empty"] > .session-pane:nth-child(2) {
+  display: none;
+}
+
+.session-pane[data-content-mode="bookmarks"] .session-pane-toolbar {
+  display: none;
 }
 
 .session-pane {
@@ -368,7 +406,27 @@ h1 {
 
 .session-tab-download:disabled {
   opacity: 0.55;
-  cursor: wait;
+  cursor: default;
+}
+
+.session-tab-download-spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border: 2px solid #cbd3dc;
+  border-top-color: #0b5ed7;
+  border-radius: 50%;
+  animation: session-download-spin 0.7s linear infinite;
+}
+
+.session-tab-download-spinner[hidden] {
+  display: none;
+}
+
+@keyframes session-download-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .session-tab-download svg {

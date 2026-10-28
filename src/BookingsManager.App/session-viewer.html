@@ -17,10 +17,18 @@
           <button id="btnSaveSessionAs" class="session-save-button" type="button">Save As</button>
         </div>
       </div>
+      <div class="session-mode-toolbar" role="group" aria-label="Right panel display mode">
+        <button class="session-mode-button" type="button" data-right-pane-mode="empty"
+          aria-pressed="false">Empty</button>
+        <button class="session-mode-button is-active" type="button" data-right-pane-mode="session"
+          aria-pressed="true">Session</button>
+        <button class="session-mode-button" type="button" data-right-pane-mode="bookmarks"
+          aria-pressed="false">Bookmarks</button>
+      </div>
       <p id="sessionTimestamp" class="session-timestamp"></p>
       <p id="sessionSaveStatus" class="session-save-status" role="status" aria-live="polite"></p>
     </header>
-    <div class="session-panes">
+    <div class="session-panes" data-right-pane-mode="session">
       <section class="session-pane" aria-label="Left session view">
         <div class="session-pane-toolbar">
           <button class="session-pane-control" type="button" data-action="collapse-all"
@@ -44,7 +52,7 @@
         </div>
         <div id="sessionContentLeft" class="session-pane-content" aria-live="polite"></div>
       </section>
-      <section class="session-pane" aria-label="Right session view">
+      <section id="rightSessionPane" class="session-pane" aria-label="Right session view">
         <div class="session-pane-toolbar">
           <button class="session-pane-control" type="button" data-action="collapse-all"
             title="Collapse all" aria-label="Collapse all cards">
@@ -66,6 +74,7 @@
           </button>
         </div>
         <div id="sessionContentRight" class="session-pane-content" aria-live="polite"></div>
+        <div id="bookmarksContentRight" class="session-pane-content" aria-label="Bookmarks panel" hidden></div>
       </section>
     </div>
   </main>

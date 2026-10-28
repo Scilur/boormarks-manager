@@ -2,6 +2,7 @@ let sessionData = [];
 let draggedTab = null;
 let currentDropTarget = null;
 let pendingWindowDeleteIndex = null;
+let queuedDownloadUrls = new Set();
 const initializedDropContainers = new WeakSet();
 
 function getSessionContainers() {
@@ -153,6 +154,43 @@ function initializeSaveControls() {
   });
 }
 
+function initializeRightPaneModeControls() {
+  const controls = document.querySelector(".session-mode-toolbar");
+  controls?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-right-pane-mode]");
+    if (!button || !controls.contains(button)) {
+      return;
+    }
+
+    setRightPaneMode(button.dataset.rightPaneMode);
+  });
+}
+
+function setRightPaneMode(mode) {
+  if (!["empty", "session", "bookmarks"].includes(mode)) {
+    return;
+  }
+
+  const panes = document.querySelector(".session-panes");
+  const rightPane = document.getElementById("rightSessionPane");
+  const sessionContent = document.getElementById("sessionContentRight");
+  const bookmarksContent = document.getElementById("bookmarksContentRight");
+  if (!panes || !rightPane || !sessionContent || !bookmarksContent) {
+    return;
+  }
+
+  panes.dataset.rightPaneMode = mode;
+  rightPane.dataset.contentMode = mode;
+  sessionContent.hidden = mode === "bookmarks";
+  bookmarksContent.hidden = mode !== "bookmarks";
+
+  document.querySelectorAll(".session-mode-button").forEach((button) => {
+    const isActive = button.dataset.rightPaneMode === mode;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
 async function saveSession(saveAs) {
   const status = document.getElementById("sessionSaveStatus");
   if (!DRE?.SessionRepository) {
@@ -299,10 +337,18 @@ function createTabItem(tab, sessionIndex, tabIndex) {
     downloadButton.className = "session-tab-download";
     downloadButton.type = "button";
     downloadButton.dataset.url = url;
+    downloadButton.disabled = queuedDownloadUrls.has(normalizeDownloadUrl(url));
     downloadButton.setAttribute("aria-label", `Send ${title} to Hitomi Downloader`);
     downloadButton.title = "Download with Hitomi Downloader";
     downloadButton.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7m-3-3 3 3 3-3M3 11v2h10v-2"></path></svg>';
     item.append(downloadButton);
+
+    const spinner = document.createElement("span");
+    spinner.className = "session-tab-download-spinner";
+    spinner.hidden = true;
+    spinner.setAttribute("role", "status");
+    spinner.setAttribute("aria-label", "Checking downloader");
+    item.append(spinner);
   }
 
   const deleteButton = document.createElement("button");
@@ -333,21 +379,67 @@ function isYouTubeUrl(value) {
 
 async function downloadTab(button) {
   const url = button.dataset.url;
-  if (!DRE?.SessionManager?.download) {
+  if (!DRE?.SessionManager?.download || !DRE?.SessionManager?.getList) {
     setSaveStatus("Hitomi Downloader service is unavailable.", true);
     return;
   }
 
   button.disabled = true;
+  const spinner = button.nextElementSibling;
+  let shouldRemainDisabled = false;
+  if (spinner) spinner.hidden = false;
   setSaveStatus("Sending video to Hitomi Downloader...");
   try {
+    const queuedUrls = await DRE.SessionManager.getList();
+    queuedDownloadUrls = new Set(queuedUrls.map(normalizeDownloadUrl));
+    if (queuedDownloadUrls.has(normalizeDownloadUrl(url))) {
+      shouldRemainDisabled = true;
+      syncDownloadButtons();
+      setSaveStatus("Video is already in the Hitomi Downloader list.");
+      return;
+    }
+
     await DRE.SessionManager.download(url);
+    queuedDownloadUrls.add(normalizeDownloadUrl(url));
+    shouldRemainDisabled = true;
+    syncDownloadButtons();
     setSaveStatus("Video sent to Hitomi Downloader.");
   } catch (error) {
     console.error("Failed to send video to Hitomi Downloader:", error);
     setSaveStatus(`Failed to send video: ${error.message}`, true);
   } finally {
-    button.disabled = false;
+    if (spinner) spinner.hidden = true;
+    button.disabled = shouldRemainDisabled;
+  }
+}
+
+async function updateDownloadButtons() {
+  if (!DRE?.SessionManager?.getList) {
+    setSaveStatus("Hitomi Downloader service is unavailable.", true);
+    return;
+  }
+
+  try {
+    const queuedUrls = await DRE.SessionManager.getList();
+    queuedDownloadUrls = new Set(queuedUrls.map(normalizeDownloadUrl));
+    syncDownloadButtons();
+  } catch (error) {
+    console.error("Failed to load Hitomi Downloader list:", error);
+    setSaveStatus(`Failed to check downloader list: ${error.message}`, true);
+  }
+}
+
+function syncDownloadButtons() {
+  document.querySelectorAll(".session-tab-download").forEach((button) => {
+    button.disabled = queuedDownloadUrls.has(normalizeDownloadUrl(button.dataset.url));
+  });
+}
+
+function normalizeDownloadUrl(value) {
+  try {
+    return new URL(value).href;
+  } catch {
+    return value;
   }
 }
 
@@ -658,6 +750,7 @@ async function loadExampleSession() {
       data = await response.json();
     }
     renderSessionData(data);
+    await updateDownloadButtons();
   } catch (error) {
     console.error("Failed to load session data:", error);
     containers.forEach((container) => {
@@ -670,4 +763,5 @@ async function loadExampleSession() {
 
 initializeCardControls();
 initializeSaveControls();
+initializeRightPaneModeControls();
 loadExampleSession();
