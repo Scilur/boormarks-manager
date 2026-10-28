@@ -127,6 +127,12 @@ h1 {
   display: none;
 }
 
+.session-pane[data-content-mode="bookmarks"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .session-pane {
   position: relative;
   min-width: 0;
@@ -186,6 +192,13 @@ h1 {
   min-height: 100%;
 }
 
+#bookmarksContentRight {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .bookmark-folder-list {
   margin: 0;
   padding-left: 22px;
@@ -197,9 +210,12 @@ h1 {
 }
 
 .bookmark-tree-card {
+  flex: 1 1 auto;
+  min-height: 0;
   margin-bottom: 14px;
   padding: 8px 18px 14px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid #d9dee5;
   border-radius: 8px;
   background: #fff;
