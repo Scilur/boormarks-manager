@@ -128,9 +128,7 @@ h1 {
 }
 
 .session-pane[data-content-mode="bookmarks"] {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .session-pane {
@@ -193,17 +191,18 @@ h1 {
 }
 
 #bookmarksContentRight {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-height: 0;
+  min-height: 100%;
 }
 
 .bookmark-tree-actions {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
   display: flex;
-  flex: 0 0 auto;
   justify-content: flex-start;
-  margin-bottom: 8px;
+  margin: -12px -12px 8px;
+  padding: 8px 12px;
+  background: #edf0f4;
 }
 
 .bookmark-tree-save-button {
@@ -246,12 +245,9 @@ h1 {
 }
 
 .bookmark-tree-card {
-  flex: 1 1 auto;
-  min-height: 0;
   margin-bottom: 14px;
   padding: 8px 18px 14px;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: visible;
   border: 1px solid #d9dee5;
   border-radius: 8px;
   background: #fff;
