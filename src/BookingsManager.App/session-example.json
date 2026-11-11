@@ -1,383 +1,83 @@
 {
-    "datetime_stamp": "2026-10-16T22:54:38.758Z",
-    "session_name": "session-1792191278758",
+    "datetime_stamp": "2026-11-09T13:44:06.569Z",
+    "session_name": "session-1794231846569",
     "windows": [
         {
-            "name": "Window 1052083030",
+            "name": "Window 1052094237",
             "tabs": [
                 {
-                    "title": "Technical Interview Prep for Mechanical Engineers",
-                    "url": "https://snubber.ai/"
+                    "title": "OneTab",
+                    "url": "chrome-extension://chphlpgkkbolifaimnlloiipkdnihall/onetab.html"
                 },
                 {
-                    "title": "58. Фреймворк Playwright на TypeScript — Часть 5 — Тестирование на основе данных из JSON | Playwr... - YouTube",
-                    "url": "https://www.youtube.com/watch?v=f65chz_q2X8"
+                    "title": "New Tab",
+                    "url": "chrome://newtab/"
                 },
                 {
-                    "title": "Я прошёл все 18 антропологических курсов за одни выходные (честный отзыв) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=T-3bE2IIK4M"
-                },
-                {
-                    "title": "Всё, что вам нужно знать о сертификации архитектора Клода (2026) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=24aqWaBAQGA"
-                },
-                {
-                    "title": "Клод, сертифицированный архитектор: Основные принципы агентской архитектуры - YouTube",
-                    "url": "https://www.youtube.com/watch?v=AF8FpOUZNA4"
-                },
-                {
-                    "title": "1.6 — Task Decomposition Strategies | Claude Certification Guide",
-                    "url": "https://claudecertificationguide.com/learn/1-agentic-architecture/1-6-task-decomposition"
-                },
-                {
-                    "title": "System Design Explained: APIs, Databases, Caching, CDNs, Load Balancing & Production Infra - YouTube",
-                    "url": "https://www.youtube.com/watch?v=oYxTTirKY8M"
-                },
-                {
-                    "title": "Инфраструктура ИИ: просто о сложном (GPU, vLLM и LLM-D) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=hBzUokVYQkI"
-                },
-                {
-                    "title": "(1532) Курс по концепциям системного дизайна и подготовка к собеседованию - YouTube",
-                    "url": "https://www.youtube.com/watch?v=F2FmTdLtb_4"
-                },
-                {
-                    "title": "Роадмап по Агентской разработке в эпоху AI - YouTube",
-                    "url": "https://www.youtube.com/watch?v=JyhmTU0AFSc"
-                },
-                {
-                    "title": "как написать свой mcp сервер - YouTube",
-                    "url": "https://www.youtube.com/results?search_query=%D0%BA%D0%B0%D0%BA+%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C+%D1%81%D0%B2%D0%BE%D0%B9+mcp+%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80"
-                },
-                {
-                    "title": "Как создать свой MCP сервер с НУЛЯ | Подробно За 5 минут | Интегрировать MCP в LM Studio и Cursor AI - YouTube",
-                    "url": "https://www.youtube.com/watch?v=AI19bVHL9f8"
-                },
-                {
-                    "title": "😯Удалось изменить направление движения стрелки? #александрнапорко #напорко #оптическиеиллюзии - YouTube",
-                    "url": "https://www.youtube.com/shorts/L7vmtflwVcg"
-                },
-                {
-                    "title": "Локальная установка n8n на компьютер - Google Gemini",
-                    "url": "https://gemini.google.com/app/fe03bd1fd120fcb9"
-                },
-                {
-                    "title": "Локальный аналог Google Colab - Google Gemini",
-                    "url": "https://gemini.google.com/app/69abd421897c82b6"
-                },
-                {
-                    "title": "github copilot studio download - Google Search",
-                    "url": "https://www.google.com/search?q=github+copilot+studio+download&oq=github+copilot+studio&gs_lcrp=EgZjaHJvbWUqDAgCEAAYFBiHAhiABDIGCAAQRRg5MgwIARAAGBQYhwIYgAQyDAgCEAAYFBiHAhiABDIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIHCAYQABiABDIGCAcQRRhB0gEJMTM0MDdqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8"
-                },
-                {
-                    "title": "GitHub Copilot app",
-                    "url": "https://github.com/features/ai/github-app"
-                },
-                {
-                    "title": "Учебник по QDK: создание химических приложений с помощью Quantum Development Kit for Chemistry - YouTube",
-                    "url": "https://www.youtube.com/watch?v=NSdLodogANg"
-                },
-                {
-                    "title": "Как Сделать RAG на Supabase 100% Бесплатно и Локально для ИИ Агента По Шагам (n8n, Ollama, Supabase) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=aPx-OW2mFiU"
-                }
-            ],
-            "windowId": 1052083030
-        },
-        {
-            "name": "Window 1052083093",
-            "tabs": [
-                {
-                    "title": "Algotree :: AlgoTree",
-                    "url": "https://algotree.org/"
-                },
-                {
-                    "title": "200 фраз - Словацкий - Русский - YouTube",
-                    "url": "https://www.youtube.com/watch?v=6mqKbtNZjtU"
-                },
-                {
-                    "title": "Всі важливі оновлення в .NET 8-11 і CSharp 12 - 15: PGO, AOT, EF Core, ASP.NET, JSON, IO, TPL - YouTube",
-                    "url": "https://www.youtube.com/watch?v=eieWoUGzXMk"
-                },
-                {
-                    "title": "Найшвидші і найповільніші колекції .NET - YouTube",
-                    "url": "https://www.youtube.com/watch?v=bvwDgeDiC5s"
-                },
-                {
-                    "title": "thangchung/awesome-dotnet-core: :honeybee: A collection of awesome .NET core libraries, tools, frameworks and software",
-                    "url": "https://github.com/thangchung/awesome-dotnet-core"
-                },
-                {
-                    "title": "ShadowArcanist/netviz: A browser-based app for designing network architectures visually.",
-                    "url": "https://github.com/ShadowArcanist/netviz"
-                },
-                {
-                    "title": "Egonex-AI/Understand-Anything: Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
-                    "url": "https://github.com/Egonex-AI/Understand-Anything"
-                },
-                {
-                    "title": "Goodbye Microservices, Hello Self-Contained Systems - Simon Martinelli - YouTube",
-                    "url": "https://www.youtube.com/watch?v=hW22FxcrtkA"
-                },
-                {
-                    "title": "RAG for AI Agents. База знаний из сложных документов + ответы на вопросы - YouTube",
-                    "url": "https://www.youtube.com/watch?v=BuBjHitBdB4"
-                },
-                {
-                    "title": "Решаю тестовое задание на Python Junior Backend | Используем хэширование, шифрование, кодирование - YouTube",
-                    "url": "https://www.youtube.com/watch?v=ZDkhuLy2Ymg"
-                },
-                {
-                    "title": "От светлых идей Кодда к жестокой реальности: как работают современные RDBMS – на примере PostgreSQL - YouTube",
-                    "url": "https://www.youtube.com/watch?v=YMrSs2gzosM"
-                },
-                {
-                    "title": "C# тестовое для SENIOR: real-time backend под нагрузкой - YouTube",
-                    "url": "https://www.youtube.com/watch?v=pDxL0Dt-9qA"
-                },
-                {
-                    "title": "Как устроен ИИ? Всё, что нужно знать о работе LLM - YouTube",
-                    "url": "https://www.youtube.com/watch?v=JZaUEa3tjMw"
-                },
-                {
-                    "title": "Методы дообучения LLM (LoRA) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=FeDYFFHHGEg"
-                },
-                {
-                    "title": "Автономные агенты на основе ваших данных - YouTube",
-                    "url": "https://www.youtube.com/watch?v=S9CPW4rmWbo"
-                },
-                {
-                    "title": "Модель кластеризации KMeans | К-средних | Метод локтя | KMeans часть 1 | МАШИННОЕ ОБУЧЕНИЕ - YouTube",
-                    "url": "https://www.youtube.com/watch?v=EHZJMz6zyFE&t=6s"
-                },
-                {
-                    "title": "КЛАССИФИКАЦИЯ В МАШИННОМ ОБУЧЕНИИ на Python. ТОП-7 АЛГОРИТМОВ КЛАССИФИКАЦИИ на Практике! - YouTube",
-                    "url": "https://www.youtube.com/watch?v=jOtpCFJA4Yg"
-                },
-                {
-                    "title": "ML ROADMAP 2025 | ГАЙД ПО ИЗУЧЕНИЮ DATA SCIENCE - YouTube",
-                    "url": "https://www.youtube.com/watch?v=pzp_V4VpIMU"
-                },
-                {
-                    "title": "(1539) #3. Линейная модель. Понятие переобучения | Машинное обучение - YouTube",
-                    "url": "https://www.youtube.com/watch?v=xUkjZ8PprQo&list=PLA0M1Bcd0w8zxDIDOTQHsX68MCDOAJDtj&index=14"
-                }
-            ],
-            "windowId": 1052083093
-        },
-        {
-            "name": "Window 1052083152",
-            "tabs": [
-                {
-                    "title": "AWS Certified Solutions Architect Associate Full Crash Course - YouTube",
-                    "url": "https://www.youtube.com/playlist?list=PLAkmEquH84DtotwyslgrTC2Grj5s3VUpO"
-                },
-                {
-                    "title": "Бот-продавец для магазина. Схема и логика работы чат-бота с нейросетями и памятью - YouTube",
-                    "url": "https://www.youtube.com/watch?v=fWPwTjN_hAw"
-                },
-                {
-                    "title": "СЛОВАЦКИЙ язык. Алфавит. Учимся ЧИТАТЬ на словацком - YouTube",
-                    "url": "https://www.youtube.com/watch?v=30Xr_QHsz2Q"
-                },
-                {
-                    "title": "71. Auto Login by saving Authentical State | Playwright TypeScript 2026 - YouTube",
-                    "url": "https://www.youtube.com/watch?v=Y6y8utbwDZE"
-                },
-                {
-                    "title": "Обзор Superset Desktop | Установка Apache Superset 6.1 через докер на локальную машину macOS|Windows - YouTube",
-                    "url": "https://www.youtube.com/watch?v=Xak1fKlgiPg"
-                },
-                {
-                    "title": "Tailscale pricing",
-                    "url": "https://tailscale.com/pricing"
-                },
-                {
-                    "title": "Multi-Tenant “Best Practices” Can Backfire - YouTube",
-                    "url": "https://www.youtube.com/watch?v=2_MFbm0fY0g"
-                },
-                {
-                    "title": "Claude Certified Developer Foundations (CCDV-F) Certification Course - YouTube",
-                    "url": "https://www.youtube.com/watch?v=C_1QKZAcJjk"
-                },
-                {
-                    "title": "Python Algorithmic Trading Course – Massive, SnapTrade & Alpaca Integrations - YouTube",
-                    "url": "https://www.youtube.com/watch?v=zH2Mg782XhA"
-                },
-                {
-                    "title": "System Design Course – APIs, Databases, Caching, CDNs, Load Balancing & Production Infra - YouTube",
-                    "url": "https://www.youtube.com/watch?v=C842vFY5kRo"
-                },
-                {
-                    "title": "вайбкодинг с нуля за 17 минут. пример разработки реального проекта с ИИ - YouTube",
-                    "url": "https://www.youtube.com/watch?v=uCIJP_PP5f4"
-                },
-                {
-                    "title": "System Design for Beginners (2026) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=SE2KF-vxvS0"
-                },
-                {
-                    "title": "Проверяю возможности локального ИИ на агентах Openclaw и Hermes. Одна задача, разные итоги. - YouTube",
-                    "url": "https://www.youtube.com/watch?v=eAkrn3Lf7Vo"
-                },
-                {
-                    "title": "LangGraph Complete Course for Beginners – Complex AI Agents with Python - YouTube",
-                    "url": "https://www.youtube.com/watch?v=jGg_1h0qzaM"
-                },
-                {
-                    "title": "(1530) Dockhand — лучшая альтернатива Portainer? Полный обзор и установка - YouTube",
-                    "url": "https://www.youtube.com/watch?v=gab95EeR1Ng"
-                }
-            ],
-            "windowId": 1052083152
-        },
-        {
-            "name": "Window 1052083202",
-            "tabs": [
-                {
-                    "title": "ripienaar/free-for-dev: A list of SaaS, PaaS and IaaS offerings that have free tiers of interest to devops and infradev",
-                    "url": "https://github.com/ripienaar/free-for-dev"
+                    "title": "Kaggle: The World's AI Proving Ground",
+                    "url": "https://www.kaggle.com/"
                 },
                 {
                     "title": "Qwen/Qwen3-Coder-Next · Hugging Face",
                     "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
                 },
                 {
-                    "title": "(1516) RAG for AI Agents. База знаний из сложных документов + ответы на вопросы - YouTube",
-                    "url": "https://www.youtube.com/watch?v=BuBjHitBdB4&t=211s"
+                    "title": "C# тестовое для SENIOR: real-time backend под нагрузкой - YouTube",
+                    "url": "https://www.youtube.com/watch?v=pDxL0Dt-9qA"
                 },
                 {
-                    "title": "(1516) Конец хаосу в почте и мессенджерах: Фундаментальный апгрейд ИИ-Партнера (AI-HUB) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=gBTeEV_3Evs"
+                    "title": "(1959) Как устроен ИИ? Всё, что нужно знать о работе LLM - YouTube",
+                    "url": "https://www.youtube.com/watch?v=JZaUEa3tjMw"
                 },
                 {
-                    "title": "(1516) Продвинутая разработка на LangGraph: Human-in-the-Loop и реальные кейсы - YouTube",
-                    "url": "https://www.youtube.com/watch?v=VkT7PXI3-cg"
+                    "title": "(1959) Собеседование в Тинькофф банк. Секция по алгоритмам - YouTube",
+                    "url": "https://www.youtube.com/watch?v=g4EUpQNVXwA"
                 },
                 {
-                    "title": "(1516) 56. Playwright TypeScript Framework - Part 3 - POM + Fixtures | Playwright TypeScript 2026 - YouTube",
-                    "url": "https://www.youtube.com/watch?v=hSbxT890XTw"
+                    "title": "(1959) Как Делают ИИ-Автоматизации в 2027 (За 90 Минут) - YouTube",
+                    "url": "https://www.youtube.com/watch?v=wJ9pIsUT_7c"
                 },
                 {
-                    "title": "(1516) Прощавай, Vibe Coding | Чому SDD стає новим стандартом розробки з AI - YouTube",
-                    "url": "https://www.youtube.com/watch?v=dve73FMlfdg"
+                    "title": "#3. Линейная модель. Понятие переобучения | Машинное обучение - YouTube",
+                    "url": "https://www.youtube.com/watch?v=xUkjZ8PprQo&list=PLA0M1Bcd0w8zxDIDOTQHsX68MCDOAJDtj&index=18"
                 },
                 {
-                    "title": "(1516) Информационная энтропия. От кода программ до кода жизни - YouTube",
-                    "url": "https://www.youtube.com/watch?v=MrsEyYK2e7U&list=PLo9PbBKCXZUIT5P5Haoyi02y8gjN1KfEP&index=6"
+                    "title": "Протокол MCP - YouTube",
+                    "url": "https://www.youtube.com/playlist?list=PLtPJ9lKvJ4ojl7flbGuiKDm30FPUjHDba"
                 },
                 {
-                    "title": "(1516) Принципы проектирования высоконагруженных приложений - YouTube",
-                    "url": "https://www.youtube.com/watch?v=Ar8q3MtwwFs"
+                    "title": "Конструктор агентов в Microsoft Copilot стал намного лучше - YouTube",
+                    "url": "https://www.youtube.com/watch?v=2CEKxAttNic"
                 },
                 {
-                    "title": "(1516) ПЕРЕОБУЧЕНИЕ И НЕДООБУЧЕНИЕ В МАШИННОМ ОБУЧЕНИИ | overfitting, underfitting для регрессии - YouTube",
-                    "url": "https://www.youtube.com/watch?v=m7P7bnLxIc4"
+                    "title": "ПОЛНЫЙ КУРС ПО DWH: ETL, ELT, Нормализация, SCD, Data Vault, Data Lake, Data Lakehouse, Data Quality - YouTube",
+                    "url": "https://www.youtube.com/watch?v=6sLxRqHqQ1k"
                 },
                 {
-                    "title": "(1516) Метрики в задачах регрессии. MSE, MAE, MSLE. Машинное обучение - YouTube",
-                    "url": "https://www.youtube.com/watch?v=io_3ZEfGE_E"
+                    "title": "NeetCode - YouTube",
+                    "url": "https://www.youtube.com/@NeetCode/courses"
                 },
                 {
-                    "title": "(1516) Продвинутый Claude Code: разработка с AI-агентом на практике - YouTube",
-                    "url": "https://www.youtube.com/watch?v=Vc_tO62OGyw"
+                    "title": "ИИ нейрослопный БУМ. Как меняется работа в IT? AI First SDLC и Human in the LOOP. К чему готовиться? - YouTube",
+                    "url": "https://www.youtube.com/watch?v=thevYDSrSsY"
                 },
                 {
-                    "title": "(1516) Как подготовиться к алгоритмическому интервью: роадмэп паттернов от 0 до оффера за 180 дней - YouTube",
-                    "url": "https://www.youtube.com/watch?v=zPxUBD0lV7E"
+                    "title": "Системный дизайн: рабочие процессы для обработки фоновых задач! - YouTube",
+                    "url": "https://www.youtube.com/shorts/feKjXOWWDAg"
                 },
                 {
-                    "title": "(1516) Claude Code с нуля | Полный курс в одном видео для начинающих - YouTube",
-                    "url": "https://www.youtube.com/watch?v=5R9cEQgPfvo"
-                },
-                {
-                    "title": "(1516) Вся теория НЕЙРОННЫХ СЕТЕЙ за 6 часов — от основ до практики - YouTube",
-                    "url": "https://www.youtube.com/watch?v=a-9WtAXc8uE"
-                },
-                {
-                    "title": "(1516) Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer - YouTube",
-                    "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8"
-                },
-                {
-                    "title": "(1516) Let's build GPT: from scratch, in code, spelled out. - YouTube",
-                    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
-                },
-                {
-                    "title": "(1516) API vs RAG vs MCP vs A2A Explained in 19 Minutes. - YouTube",
-                    "url": "https://www.youtube.com/watch?v=pcEovm0v4pc"
-                },
-                {
-                    "title": "(1515) Профилировка .NET приложений. Разбор тестового задания senior .net разработчика. - YouTube",
-                    "url": "https://www.youtube.com/watch?v=B9v7pdfhUYw"
-                },
-                {
-                    "title": "(1530) Як зробити дзвонилку? | Teams, Zoom, Google Meet, Skype, Viber - DIY - YouTube",
-                    "url": "https://www.youtube.com/live/_mPyoMD3y5Y"
+                    "title": "(1971) График, после которого вы посмотрите на мир иначе [Veritasium] - YouTube",
+                    "url": "https://www.youtube.com/watch?v=zL8_56jXwiA"
                 }
             ],
-            "windowId": 1052083202
+            "windowId": 1052094237
         },
         {
-            "name": "Window 1052083264",
-            "tabs": [
-                {
-                    "title": "AGENTS.md",
-                    "url": "https://agents.md/"
-                },
-                {
-                    "title": "Master Claude Certified Architect – Professional Exam (CCAR-P) - AI-Powered Course",
-                    "url": "https://www.educative.io/courses/claude-certified-architect-professional-exam?utm_campaign=transactional_q3_2026&utm_medium=email&_hsenc=p2ANqtz-_fRbiEMqUEcpMFC0ckaUdDGi2en5weQFqgI564wmXUWirTfggwNtVfDAgyJPkaS8yhmdkoG3VYtobH0iwWkotKNq2xIxhA0hqFbQtxGxm8Vyhlg_w&_hsmi=2&utm_content=ccarp_vibe_coding_pt&utm_source=newsletter"
-                },
-                {
-                    "title": "Послуги — Паспортний сервіс ДП «Документ»: м. Братислава, вул. Prievozská, 5434/6A",
-                    "url": "https://bratislava.pasport.org.ua/services"
-                },
-                {
-                    "title": "(1515) Андрей Карпаты | Введение в LLM | Большие Языковые Модели | Часовая Лекция - YouTube",
-                    "url": "https://www.youtube.com/watch?v=WdOTixW8wbY"
-                },
-                {
-                    "title": "(1449) Як оцифрувати свою трудову книжку на порталі ПФУ - YouTube",
-                    "url": "https://www.youtube.com/watch?v=PRJH8uSNm5A"
-                },
-                {
-                    "title": "(1515) Логистическая Регрессия для Дата Саентиста - YouTube",
-                    "url": "https://www.youtube.com/watch?v=49ck7kCyxr4"
-                },
-                {
-                    "title": "(1515) Unlimited Free Qwen 3.8 API — No API Key Required! - YouTube",
-                    "url": "https://www.youtube.com/watch?v=FleCvJmhY2w"
-                },
-                {
-                    "title": "(1515) Вся теория НЕЙРОННЫХ СЕТЕЙ за 6 часов — от основ до практики - YouTube",
-                    "url": "https://www.youtube.com/watch?v=a-9WtAXc8uE"
-                },
-                {
-                    "title": "(1516) Hands-On Evolution of Deep Learning – Geoffrey Hinton’s AI Legacy - YouTube",
-                    "url": "https://www.youtube.com/watch?v=BMYvfVk8Ar0&t=14s"
-                },
-                {
-                    "title": "(1515) Как НИКОГДА не упираться в лимиты | Claude и Codex - YouTube",
-                    "url": "https://www.youtube.com/watch?v=J04REnA4VFQ"
-                },
-                {
-                    "title": "(1543) Лучший бесплатный ИИ ДЛЯ ВСЕХ: Разбор DeepSeek | Альтернатива Chat GPT | Нейросети для новичка - YouTube",
-                    "url": "https://www.youtube.com/watch?v=dcxP17iX_jw"
-                },
-                {
-                    "title": "WhatsApp",
-                    "url": "https://web.whatsapp.com/"
-                }
-            ],
-            "windowId": 1052083264
-        },
-        {
-            "name": "Window 1052083302",
+            "name": "Window 1052095335",
             "tabs": [
                 {
                     "title": "Bookmarks",
-                    "url": "chrome://bookmarks/?id=13326d57-7a09-4f55-bcee-7d83fac3a46c"
+                    "url": "chrome://bookmarks/"
                 },
                 {
                     "title": "Курс Anthropic на eLearn",
@@ -392,7 +92,7 @@
                     "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
                 },
                 {
-                    "title": "microsoft/AI-For-Beginners: 12 Weeks, 24 Lessons, AI for All!",
+                    "title": "GitHub - microsoft/AI-For-Beginners: 12 Weeks, 24 Lessons, AI for All! · GitHub",
                     "url": "https://github.com/microsoft/AI-For-Beginners"
                 },
                 {
@@ -408,7 +108,7 @@
                     "url": "https://www.google.com/search?q=%D0%BA%D0%B0%D0%BA+%D0%BD%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C+%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD+%D0%B4%D0%BB%D1%8F+chrome&gs_lcrp=EgZjaHJvbWUqCAgBEAAYFhgeMgYIABBFGDkyCAgBEAAYFhgeMggIAhAAGBYYHjIHCAMQABjvBTIKCAQQABiiBBiJBTIHCAUQABjvBTIKCAYQABiABBiiBDIHCAcQABjvBdIBCDk0NTVqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8cqu7ocb7U6ah0xpkIrGMK4LpKPoHZrc4HVz9uOAATjT2YNhIfH8_EI3sjv29QUM5nyBymRossYmNPP6GsEMZUzsMdx-Fe7gkSFM6EW2hU-xuIJga5zB1crgYK82fvxU4-pJ3zTtaQGqqywL8oQ620wIoKmqI&aep=10&ntc=1&mstk=AUtExfCjgS04zjsE0smwkWMQPP70M2qED3KwWsPn9wZYaQ3rtshc27j5pa1GRrHRp4pBYMnfurgkGbqRMruHCMiO1II7xGkoMjH23U3Ru4_qGLCco3wRDqlzXUPdy55ZaosIrVaWRxSQwZ8KCFR8Axmw8PnejBodwyK9r8N9f-Ap9u-r4G5HAWFMmDkAmve1_V-CnRWx5sneX8_bIsSKLXjGIDblrQHsNdAtpJx1JUNnml_X2UdteOGPcmMYig91TZ6RIL6opmVJPrD-pqiFmlFdY05i9gOqnBA-fbI&aioh=3&csuir=1&cs=0&atvm=2&mtid=_eBsavy6NLa39u8PvKm8yQ0&udm=50"
                 },
                 {
-                    "title": "(1530) Chrome Extension - введение в разработку браузерных расширений #easyit #js #javascript - YouTube",
+                    "title": "Chrome Extension - введение в разработку браузерных расширений #easyit #js #javascript - YouTube",
                     "url": "https://www.youtube.com/watch?v=loumAwi7_yo"
                 },
                 {
@@ -428,7 +128,7 @@
                     "url": "https://www.tabulator.info/examples/6.x/"
                 },
                 {
-                    "title": "(1539) CLAUDE CODE: ПОЛНЫЙ КУРС 2026 (4+ ЧАСА) - YouTube",
+                    "title": "CLAUDE CODE: ПОЛНЫЙ КУРС 2026 (4+ ЧАСА) - YouTube",
                     "url": "https://www.youtube.com/watch?v=e6JOw0PliRw"
                 },
                 {
@@ -452,189 +152,391 @@
                     "url": "https://developers.google.com/youtube/data/reference/rest/v3/videos/list?apix_params=%7B%22part%22%3A%5B%22snippet%22%5D%2C%22id%22%3A%5B%22gab95EeR1Ng%22%5D%7D"
                 }
             ],
-            "windowId": 1052083302
+            "windowId": 1052095335
         },
         {
-            "name": "Window 1052083374",
+            "name": "Window 1052095392",
             "tabs": [
+                {
+                    "title": "Отели Стамбула со SPA",
+                    "url": "https://chatgpt.com/c/6ad8fa98-3ad4-83ed-823a-9a896dce5dd6"
+                },
+                {
+                    "title": "Отель с сауной в Карловых Варах",
+                    "url": "https://chatgpt.com/c/6adb4647-7448-83eb-8ac8-060a63cb9ccc"
+                },
+                {
+                    "title": "Find private villas on Airbnb",
+                    "url": "https://www.airbnb.com/a/discover-villas?gclsrc=aw.ds&&c=.pi0.pk23439855789_197086259651&gad_source=1&gad_campaignid=23439855789&gbraid=0AAAAADz55LlWgbSiUBhBC-4XHBmkYuUsJ&gclid=CjwKCAjwi-zWBhAdEiwAqlRf-MnGnsoP1jaS6-81SurjMs0XkG8JK39CwLwmLey7u6XPMCOPlC4sexoCkZAQAvD_BwE"
+                },
+                {
+                    "title": "Airbnb | Vacation rentals, cabins, beach houses, & more",
+                    "url": "https://www.airbnb.com/s/homes?adults=2&checkin=2026-11-14&checkout=2026-11-18&date_picker_type=calendar&ref_fsid=8b2e09bf-a3ba-4631-8a2b-5255c5f674a1&ref_search_session_id=fc0d3b14-77af-4979-99db-e8fb17652a74&search_mode=regular_search&refinement_paths%5B%5D=%2Fhomes&flexible_trip_lengths%5B%5D=one_week&location_search=NEARBY&ne_lat=50.023024937658995&sw_lat=39.03907829588036&ne_lng=24.75336553767434&sw_lng=6.916060289562438&monthly_start_date=2026-11-01&monthly_length=3&monthly_end_date=2027-02-01&search_by_map=true&amenities%5B%5D=25&property_type_id%5B%5D=11&room_types%5B%5D=Entire%20home%2Fapt&price_max=1075&price_filter_input_type=2&price_filter_num_nights=4&channel=EXPLORE&selected_filter_order%5B%5D=property_type_id%3A11&selected_filter_order%5B%5D=room_types%3AEntire%20home%2Fapt&selected_filter_order%5B%5D=price_max%3A1075&selected_filter_order%5B%5D=amenities%3A25&zoom=5.884009814702615&search_type=user_map_move&zoom_level=5.884009814702615"
+                },
+                {
+                    "title": "Villetta Glicine - Villas for Rent in Brentonico, Trentino-Alto Adige, Italy - Airbnb",
+                    "url": "https://www.airbnb.com/rooms/35211735?adults=2&check_in=2026-11-14&check_out=2026-11-18&search_mode=regular_search&amenities%5B%5D=25&photo_id=1926583133&source_impression_id=p3_1792774083_P3vAWdEZHmx9JR1s&previous_page_section_name=1001&federated_search_id=c907b05a-f8eb-4ce0-9684-e6820ae8d426"
+                },
+                {
+                    "title": "Villa Meribel | tatranská krása a pohodlie domova pod Lomnickým štítom.",
+                    "url": "https://www.villameribel.sk/"
+                },
+                {
+                    "title": "откуда: 48.1460224, 17.1376640; куда: Spa Resort Sanssouci – Google Карты",
+                    "url": "https://www.google.com/maps/dir/48.1460224,17.137664/Spa+Resort+Sanssouci,+Jarn%C3%AD+1,+360+01+Karlovy+Vary+1,+%D0%A7%D0%B5%D1%85%D0%B8%D1%8F/@49.3164257,13.2380302,715127m/data=!3m1!1e3!4m9!4m8!1m1!4e1!1m5!1m1!1s0x47a09951057051df:0x7de556f1d7bd49a!2m2!1d12.8910908!2d50.2193894?entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D"
+                },
+                {
+                    "title": "Booking - Hotel Spa Resort Sanssouci - Packages",
+                    "url": "https://www.spa-resort-sanssouci.cz/en/booking/#/packages"
+                },
+                {
+                    "title": "Hotel Spa Resort Sanssouci - 4-star spa & wellness hotel in Karlovy Vary",
+                    "url": "https://www.spa-resort-sanssouci.cz/en/"
+                },
+                {
+                    "title": "GISMETEO: Погода в Стамбуле на месяц, прогноз погоды Стамбул на 30 дней, Стамбул, Турция",
+                    "url": "https://www.gismeteo.ru/weather-istanbul-3719/month/"
+                },
+                {
+                    "title": "Официальный сайт билетов",
+                    "url": "https://chatgpt.com/c/6adb6419-dc58-83ed-9cbb-3bd7789a6ebb"
+                },
+                {
+                    "title": "Братислава – Стамбул | Google Авиабилеты",
+                    "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI2LTExLTE0agwIAxIIL20vMDE1ZzdyDQgDEgkvbS8wOTk0OW1AAUgBcAGCAQsI____________AZgBAg&tfu=EgYIABAAGAA"
+                },
+                {
+                    "title": "Братислава – Куда угодно | Куда поехать",
+                    "url": "https://www.google.com/travel/explore?tfs=CBwQAxooEgoyMDI2LTExLTE1agwIAxIIL20vMDE1ZzdyDAgEEggvbS8wMmo3MUABSAFwAYIBCwj___________8BmAECsgEEGAEgAQ&tfu=GioaKAoSCc-dT-NlqEdAEQY7W_kJTDBAEhIJoTR4c7_dQEAR84lJDaxCJ8A"
+                }
+            ],
+            "windowId": 1052095392
+        },
+        {
+            "name": "Window 1052095433",
+            "tabs": [
+                {
+                    "title": "YACHTER CLUB Modrá Čajka Bratislava | RezervujSi.sk",
+                    "url": "https://www.rezervujsi.sk/yachter#/step/1"
+                },
+                {
+                    "title": "Novinky",
+                    "url": "https://yachter-cajka.sk/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf0GvnIyh9sQAnl2nIpuhiU1Yz5KvQD-cNYgQcAN07AKSMKrBZimrD6ds8oLQ_aem_t4aRn1ETu2rmOtocgwwiqQ"
+                },
                 {
                     "title": "ByteByteAI - 6-Week AI Engineering Cohort Course",
                     "url": "https://bytebyteai.com/c/ai-engineering?utm_source=substack&utm_medium=email&utm_campaign=ai_engineer_c7"
                 },
                 {
-                    "title": "(1509) Воркшоп по работе с LangChain, LangSmith и LangGraph / Михаил Савченко - YouTube",
-                    "url": "https://www.youtube.com/watch?v=NPSAyl8F1N8"
+                    "title": "(1959) Всі важливі оновлення в .NET 8-11 і CSharp 12 - 15: PGO, AOT, EF Core, ASP.NET, JSON, IO, TPL - YouTube",
+                    "url": "https://www.youtube.com/watch?v=eieWoUGzXMk"
                 },
                 {
-                    "title": "(1516) DeepSeek Harness — Конец эпохи Claude Code и Codex? - YouTube",
-                    "url": "https://www.youtube.com/watch?v=6KtJk-MmhLE"
+                    "title": "(1959) Playwright TypeScript 2026 - YouTube",
+                    "url": "https://www.youtube.com/playlist?list=PLsjUcU8CQXGGV3LzJqIPgZCtoja2zohwo"
                 },
                 {
-                    "title": "(1516) ТЫ БУДЕШЬ СРАДАТЬ ОТ АЛГОРИТМОВ! (пока не посмотришь это видео) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=cpuRbnWEPio"
-                },
-                {
-                    "title": "(1516) Practice Questions | Google Cloud Professional Cloud Architect Certification Exam - YouTube",
-                    "url": "https://www.youtube.com/watch?v=9rE_2hYJF9s"
-                },
-                {
-                    "title": "(1516) Вот как выглядят настоящие задачи ML (AI) инженера (показал на собственных кейсах) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=Xu9kMee2A5w"
-                },
-                {
-                    "title": "(1516) AI Агент с НУЛЯ, через 20 минут ты всё знаешь и у тебя свой простой первый ИИ Агент - YouTube",
-                    "url": "https://www.youtube.com/watch?v=yQwtdUtaBQw"
-                },
-                {
-                    "title": "(1516) DeepSeek Harness — Конец эпохи Claude Code и Codex? - YouTube",
-                    "url": "https://www.youtube.com/watch?v=6KtJk-MmhLE"
-                },
-                {
-                    "title": "(1511) Как Создать Обновляемый RAG с ИИ Пошагово Без Кода (n8n, RAG, Supabase, Google Drive) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=r6WDatH_ua8"
-                },
-                {
-                    "title": "(1511) MCP и использование браузера с локальной LLM. LM Studio - YouTube",
-                    "url": "https://www.youtube.com/watch?v=cf7EbfpsgYg"
-                },
-                {
-                    "title": "(1511) ПОЛНЫЙ КУРС по Claude Code на 2026 год (от 0 до профи) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=jwSlHxtK7hE"
-                },
-                {
-                    "title": "(1511) Как запустить ИИ на компьютере без интернета и бесплатно: полный гайд по локальным моделям - YouTube",
-                    "url": "https://www.youtube.com/watch?v=9_uJOuxbzq0"
-                },
-                {
-                    "title": "New Tab",
-                    "url": "chrome://newtab/"
-                },
-                {
-                    "title": "(1511) РАССТРЕЛ БАНДЫ ЧИКУНОВА. Самая страшная бойня в истории 1990-х - YouTube",
-                    "url": "https://www.youtube.com/watch?v=MLl1qAtr7Eo"
-                },
-                {
-                    "title": "(1449) Банды Казани: Тяп-ляп, Хади Такташ / Из дворовых банд в ОПГ, недетская жестокость / @anton_lyadov - YouTube",
-                    "url": "https://www.youtube.com/watch?v=ap43bXKNX50&t=993s"
-                },
-                {
-                    "title": "(1539) The Synthetic Mind - YouTube",
-                    "url": "https://www.youtube.com/@the-synthetic-mind/videos"
-                },
-                {
-                    "title": "New Tab",
-                    "url": "chrome://newtab/"
-                },
-                {
-                    "title": "(1511) github copilot studio - YouTube",
-                    "url": "https://www.youtube.com/results?search_query=github+copilot+studio"
-                },
-                {
-                    "title": "(1511) Microsoft Copilot Studio Masterclass: New Vs. Standard Agents [2026] - YouTube",
+                    "title": "(1959) Microsoft Copilot Studio Masterclass: New Vs. Standard Agents [2026] - YouTube",
                     "url": "https://www.youtube.com/watch?v=aWUVe3Ev9B8"
                 },
                 {
-                    "title": "(1516) Создание агента для обработки входящих заявок, отвечающего за секунды, с помощью Copilot Studio - YouTube",
+                    "title": "(1959) ТЫ БУДЕШЬ СРАДАТЬ ОТ АЛГОРИТМОВ! (пока не посмотришь это видео) - YouTube",
+                    "url": "https://www.youtube.com/watch?v=cpuRbnWEPio"
+                },
+                {
+                    "title": "(1959) Создание агента для обработки входящих заявок, отвечающего за секунды, с помощью Copilot Studio - YouTube",
                     "url": "https://www.youtube.com/watch?v=8UQT9DXZ4Rg&list=PLY3GPWHc7nfA"
                 },
                 {
-                    "title": "(1511) Предварительный просмотр курса | PL-7008 | Создание агентов в Microsoft Copilot Studio - YouTube",
-                    "url": "https://www.youtube.com/watch?v=5vScWaE_YFA&list=PLahhVEj9XNTfXWCLG1GPVbv5ZTv0-RL0t"
+                    "title": "(1959) Kafka для собеседований по System Design - YouTube",
+                    "url": "https://www.youtube.com/watch?v=lDRx5dqQltA"
                 },
                 {
-                    "title": "(1516) Microsoft Copilot Studio | FULL COURSE for Beginners - YouTube",
-                    "url": "https://www.youtube.com/watch?v=kWPER_z6iJw"
+                    "title": "(1959) Создаём Agent skills | Навыки агента - YouTube",
+                    "url": "https://www.youtube.com/watch?v=Lyp5LUFaZDA"
+                },
+                {
+                    "title": "(1959) Harness Engineering | САМОЕ ПОНЯТНОЕ ОБЪЯСНЕНИЕ! - YouTube",
+                    "url": "https://www.youtube.com/watch?v=uY-k4-iHDJw"
+                },
+                {
+                    "title": "(1971) 18537 PL 7008 02 V3 - YouTube",
+                    "url": "https://www.youtube.com/watch?v=UZeBeXz9DbM&list=PLahhVEj9XNTfXWCLG1GPVbv5ZTv0-RL0t&index=6"
                 }
             ],
-            "windowId": 1052083374
+            "windowId": 1052095433
         },
         {
-            "name": "Window 1052083438",
+            "name": "Window 1052095471",
             "tabs": [
                 {
-                    "title": "storytold/artcraft: ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
-                    "url": "https://github.com/storytold/artcraft"
+                    "title": "[New] Build Production-Ready AI Agent on AWS with AgentCore",
+                    "url": "https://www.udemy.com/course/build-production-ready-ai-agent-on-aws/?lid=y31kknow5vm1&utm_audience=mx&utm_campaign=221001_Student-MX_EM-Lifecycle_Purchase_New-Course-V1&utm_content=udemy_braze.71ff2b0d9ed6a457173db2b52c7ebace&utm_funnel=growth&utm_medium=email&utm_method=legacy-model&utm_source=braze&utm_tactic=upsell&couponCode=KEEPLEARNING"
                 },
                 {
-                    "title": "Blender - The Free and Open Source 3D Creation Software — blender.org",
-                    "url": "https://www.blender.org/"
+                    "title": "AGENTS.md",
+                    "url": "https://agents.md/"
                 },
                 {
-                    "title": "(1516) Роадмап по Агентской разработке в эпоху AI - YouTube",
-                    "url": "https://www.youtube.com/watch?v=JyhmTU0AFSc"
+                    "title": "Master Claude Certified Architect – Professional Exam (CCAR-P) - AI-Powered Course",
+                    "url": "https://www.educative.io/courses/claude-certified-architect-professional-exam?utm_campaign=transactional_q3_2026&utm_medium=email&_hsenc=p2ANqtz-_fRbiEMqUEcpMFC0ckaUdDGi2en5weQFqgI564wmXUWirTfggwNtVfDAgyJPkaS8yhmdkoG3VYtobH0iwWkotKNq2xIxhA0hqFbQtxGxm8Vyhlg_w&_hsmi=2&utm_content=ccarp_vibe_coding_pt&utm_source=newsletter"
                 },
                 {
-                    "title": "(1539) От нуля до вашего первого ИИ-агента за 25 минут (без кодирования) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=EH5jx5qPabU"
+                    "title": "(1959) Андрей Карпаты | Введение в LLM | Большие Языковые Модели | Часовая Лекция - YouTube",
+                    "url": "https://www.youtube.com/watch?v=WdOTixW8wbY"
                 },
                 {
-                    "title": "(1513) Ультимативный ТИР-ЛИСТ навыков ML-инженера - Что нужно знать для работы в ML/DS - YouTube",
-                    "url": "https://www.youtube.com/watch?v=mDTbJB0UfdQ"
+                    "title": "(1959) Як оцифрувати свою трудову книжку на порталі ПФУ - YouTube",
+                    "url": "https://www.youtube.com/watch?v=PRJH8uSNm5A"
                 },
                 {
-                    "title": "(1513) V2c — Что такое Change Data Capture (CDC) 1 - YouTube",
-                    "url": "https://www.youtube.com/watch?v=K83NPFfWPBw"
+                    "title": "(1959) Логистическая Регрессия для Дата Саентиста - YouTube",
+                    "url": "https://www.youtube.com/watch?v=49ck7kCyxr4"
                 },
                 {
-                    "title": "(1513) 8 паттернов проектирования API, которые должен знать каждый senior-разработчик - YouTube",
-                    "url": "https://www.youtube.com/watch?v=jCs7ld1ROcw"
+                    "title": "(1959) Бесплатный безлимитный API Qwen 3.8 — ключ API не требуется! - YouTube",
+                    "url": "https://www.youtube.com/watch?v=FleCvJmhY2w"
                 },
                 {
-                    "title": "(1513) MCP и использование браузера с локальной LLM. LM Studio - YouTube",
-                    "url": "https://www.youtube.com/watch?v=cf7EbfpsgYg"
+                    "title": "(1959) Вся теория НЕЙРОННЫХ СЕТЕЙ за 6 часов — от основ до практики - YouTube",
+                    "url": "https://www.youtube.com/watch?v=a-9WtAXc8uE"
                 },
                 {
-                    "title": "(1516) Learn Copilot Studio in One Hour – Full Crash Course with Real-Life Use Cases for Beginners - YouTube",
-                    "url": "https://www.youtube.com/watch?v=_Kt7xjZ5oH8"
+                    "title": "(1959) Hands-On Evolution of Deep Learning – Geoffrey Hinton’s AI Legacy - YouTube",
+                    "url": "https://www.youtube.com/watch?v=BMYvfVk8Ar0&t=14s"
                 },
                 {
-                    "title": "(1551) Jev: Что Осталось После Хайпа (За 10 Минут) - YouTube",
-                    "url": "https://www.youtube.com/watch?v=J1QM9tI5DGc"
+                    "title": "(1959) Как НИКОГДА не упираться в лимиты | Claude и Codex - YouTube",
+                    "url": "https://www.youtube.com/watch?v=J04REnA4VFQ"
+                },
+                {
+                    "title": "(1959) Лучший бесплатный ИИ ДЛЯ ВСЕХ: Разбор DeepSeek | Альтернатива Chat GPT | Нейросети для новичка - YouTube",
+                    "url": "https://www.youtube.com/watch?v=dcxP17iX_jw"
+                },
+                {
+                    "title": "Как скачать видео с Coursera - Google Gemini",
+                    "url": "https://gemini.google.com/app/aed41d4eb1783cf3"
+                },
+                {
+                    "title": "(1959) Вайб-кодинг с нуля за один ролик: от «что такое нейросеть» до своего веб-приложения с доменом - YouTube",
+                    "url": "https://www.youtube.com/watch?v=-q5VabXMWfk"
+                },
+                {
+                    "title": "(1959) How to turn a broken Samsung phone into a DEX Mini PC - YouTube",
+                    "url": "https://www.youtube.com/watch?v=986Id9MGB7Q"
+                },
+                {
+                    "title": "(1959) 7 концепций аутентификации, которые должен знать каждый senior-разработчик - YouTube",
+                    "url": "https://www.youtube.com/watch?v=Zo4VpTSelUE"
+                },
+                {
+                    "title": "(1971) ZSvirt — Open-Source альтернатива VMware для Homelab и Enterprise - YouTube",
+                    "url": "https://www.youtube.com/watch?v=0EFL09laQVo"
                 }
             ],
-            "windowId": 1052083438
+            "windowId": 1052095471
         },
         {
-            "name": "Window 1052083868",
+            "name": "Window 1052095521",
             "tabs": [
                 {
-                    "title": "Молнии - низкая цена на Allegro",
-                    "url": "https://allegro.sk/vyhladavanie?string=zips&p=3"
+                    "title": "мини цифровая камера - Google Search",
+                    "url": "https://www.google.com/search?q=%D0%BC%D0%B8%D0%BD%D0%B8+%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F+%D0%BA%D0%B0%D0%BC%D0%B5%D1%80%D0%B0&oq=%D0%BC%D0%B8%D0%BD%D0%B8+%D1%86%D0%B8%D1%84%D1%80%D0%BE&gs_lcrp=EgZjaHJvbWUqCQgBEAAYExiABDIGCAAQRRg5MgkIARAAGBMYgAQyCggCEAAYExgWGB4yDAgDEAAYChgTGBYYHjIMCAQQABgKGBMYFhgeMgoIBRAAGBMYFhgeMgoIBhAAGBMYFhgeMgoIBxAAGBMYFhgeMgoICBAAGBMYFhgeMgoICRAAGBMYFhge0gEJMTM5MzNqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8"
                 },
                 {
-                    "title": "Zips KOVOVÝ strieborný VT0 60cm ČIERNY, (5904500066601) • Ceny, Recenzie - Allegro",
-                    "url": "https://allegro.sk/produkt/zips-kovovy-strieborny-vt0-60cm-cierny-e57925fd-e33e-4a92-adc5-b4a289092391?offerId=13072300813"
+                    "title": "Treegrid jquery plugin",
+                    "url": "https://maxazan.github.io/jquery-treegrid/"
                 },
                 {
-                    "title": "Zamek zips Zamek 500 cm čierny • Ceny, Recenzie - Allegro",
-                    "url": "https://allegro.sk/produkt/zamek-zips-zamek-500-cm-cierny-df27cfdb-cb7c-4e4d-8430-4f5920d62cab?offerId=18896190539"
+                    "title": "Вертикальный пылесос Philips AquaTrio LED 3 в 1 серии 9000 XW9465/11 | Alza.sk",
+                    "url": "https://www.alza.sk/philips-9000-series-aquatrio-led-3-v-1-xw9465-11-d13302336.htm"
                 },
                 {
-                    "title": "SADA NA OPRAVU ZIPSOV NA OPRAVU KOVOVÝCH ZIPSOV, 211 KUSOV za 10.35EUR - Allegro",
-                    "url": "https://allegro.sk/ponuka/sada-na-opravu-zipsov-na-opravu-kovovych-zipsov-211-kusov-18017214768?bi_s=ads&bi_m=productlisting:desktop:query&bi_c=Y2FmNmZiNDAtYWQyNS00MTYxLWE1MjctNDFlNTk3M2NkOWNlAA&bi_t=ape&referrer=proxy&emission_unit_id=0790c440-7fee-41dd-8a7e-e7d884ab3ab7"
+                    "title": "Беспроводной пылесос Philips 6000 Series для сухой и влажной уборки 2-в-1 XW6264/11 - Вертикальный пылесос | Alza.sk",
+                    "url": "https://www.alza.sk/philips-6000-series-bezdrotovy-vysavac-na-mokre-a-suche-cistenie-2v1-xw6264-11-d13096605.htm"
                 },
                 {
-                    "title": "Zips nerozdeliteľný Stoklasa 20 cm čierny, (8596475686297) • Ceny, Recenzie - Allegro",
-                    "url": "https://allegro.sk/produkt/zips-nerozdelitelny-stoklasa-20-cm-cierny-af53bef0-a1fc-4865-a8ea-392c363de241?offerId=18215058746"
+                    "title": "Вертикальный пылесос Philips AquaTrio 3 в 1 серии 7000 XW7264/11 за 441,25 евро | Alza.sk",
+                    "url": "https://www.alza.sk/philips-7000-series-aquatrio-3-v-1-xw7264-11-d12983951.htm"
                 },
                 {
-                    "title": "Разделитель ALPHA с фиксатором, 85 см, коричневый • Цены, отзывы - Allegro",
-                    "url": "https://allegro.sk/produkt/rozdelovaci-zamok-alpha-85-cm-hnedy-ee0a446d-c571-4f28-9fb0-0b3d489f5ea9?offerId=14257010159"
+                    "title": "Вертикальный пылесос Philips AquaTrio LED 3 в 1 XW9463/11 серии 9000 за 509 евро | Alza.sk",
+                    "url": "https://www.alza.sk/philips-9000-series-aquatrio-led-3-v-1-xw9463-11-d12689516.htm"
                 },
                 {
-                    "title": "Kostkový zips Fleczki 100 cm čierny • Ceny, Recenzie - Allegro",
-                    "url": "https://allegro.sk/produkt/kostkovy-zips-fleczki-100-cm-cierny-7d415e1e-9584-4ad9-86b1-8c07630246ed?offerId=18416881759"
+                    "title": "Беспроводной вертикальный пылесос 3 в 1 со шваброй Philips AquaTrio 9000 XW9463/11, (8720389040733) • Цены, отзывы - Allegro",
+                    "url": "https://allegro.sk/produkt/akumulatorovy-tycovy-vysavac-3v1-s-mopom-philips-aquatrio-9000-xw9463-11-5f46c3b2-c958-4ea2-9d3e-23087fa92415?offerId=19034053754"
                 },
                 {
-                    "title": "Разделительная перегородка Miximport с замком, 87 см, разноцветная, (5900632052598) • Цены, отзывы - Allegro",
-                    "url": "https://allegro.sk/produkt/rozdelovaci-zamok-miximport-87-cm-viacfarebny-5a7e2889-ca70-4119-9213-37f8e5243d3a?offerId=17206375956"
+                    "title": "Вертикальные пылесосы Philips серии 9000 Aquatrio - Большой выбор вертикальных пылесосов в одном месте - Allegro",
+                    "url": "https://allegro.sk/kategoria/vysavace-vertikalne-vysavace-257198?string=Philips%209000%20Series%20AquaTrio"
                 },
                 {
-                    "title": "Extensions",
-                    "url": "chrome://extensions/"
+                    "title": "Bosch Unlimited 7 Prohygienic Aqua - Вертикальные пылесосы - Большой выбор вертикальных пылесосов в одном месте - Allegro",
+                    "url": "https://allegro.sk/kategoria/vysavace-vertikalne-vysavace-257198?string=Bosch%20Unlimited%207%20ProHygienic%20Aqua"
+                },
+                {
+                    "title": "BOSCH BCS71HYG4 Unlimited 7 ProHygienic Aqua za 349 € - Tyčový vysávač | Alza.sk",
+                    "url": "https://www.alza.sk/bosch-bcs71hyg4-unlimited-7-prohygienic-aqua-d12288198.htm#parameters"
+                },
+                {
+                    "title": "Bosch Unlimited 7 ProHygienic Aqua BCS71HYG4 od 349 € - Heureka.sk",
+                    "url": "https://vysavace.heureka.sk/bosch-unlimited-7-prohygienic-aqua-bcs71hyg4/#prehlad/"
+                },
+                {
+                    "title": "Пылесос BOSCH BCS71HYG4 Unlimited 7 ProHygienic Aqua за 349 евро — вертикальный пылесос | Alza.sk",
+                    "url": "https://www.alza.sk/bosch-bcs71hyg4-unlimited-7-prohygienic-aqua-d12288198.htm"
+                },
+                {
+                    "title": "Беспроводной пылесос Philips 6000 Series для сухой и влажной уборки 2-в-1 XW6264/11 - Вертикальный пылесос | Alza.sk",
+                    "url": "https://www.alza.sk/philips-6000-series-bezdrotovy-vysavac-na-mokre-a-suche-cistenie-2v1-xw6264-11-d13096605.htm"
                 }
             ],
-            "windowId": 1052083868
+            "windowId": 1052095521
+        },
+        {
+            "name": "Window 1052095562",
+            "tabs": [
+                {
+                    "title": "(1959) RAG for AI Agents. База знаний из сложных документов + ответы на вопросы - YouTube",
+                    "url": "https://www.youtube.com/watch?v=BuBjHitBdB4&t=211s"
+                },
+                {
+                    "title": "(1959) Конец хаосу в почте и мессенджерах: Фундаментальный апгрейд ИИ-Партнера (AI-HUB) - YouTube",
+                    "url": "https://www.youtube.com/watch?v=gBTeEV_3Evs"
+                },
+                {
+                    "title": "(1959) Продвинутая разработка на LangGraph: Human-in-the-Loop и реальные кейсы - YouTube",
+                    "url": "https://www.youtube.com/watch?v=VkT7PXI3-cg"
+                },
+                {
+                    "title": "(1959) 56. Playwright TypeScript Framework — Часть 3 — POM + Fixtures | Playwright TypeScript 2026 - YouTube",
+                    "url": "https://www.youtube.com/watch?v=hSbxT890XTw"
+                },
+                {
+                    "title": "(1959) Прощавай, Vibe Coding | Чому SDD стає новим стандартом розробки з AI - YouTube",
+                    "url": "https://www.youtube.com/watch?v=dve73FMlfdg"
+                },
+                {
+                    "title": "(1959) Информационная энтропия. От кода программ до кода жизни - YouTube",
+                    "url": "https://www.youtube.com/watch?v=MrsEyYK2e7U&list=PLo9PbBKCXZUIT5P5Haoyi02y8gjN1KfEP&index=9"
+                },
+                {
+                    "title": "(1959) Принципы проектирования высоконагруженных приложений - YouTube",
+                    "url": "https://www.youtube.com/watch?v=Ar8q3MtwwFs"
+                },
+                {
+                    "title": "(1959) ПЕРЕОБУЧЕНИЕ И НЕДООБУЧЕНИЕ В МАШИННОМ ОБУЧЕНИИ | overfitting, underfitting для регрессии - YouTube",
+                    "url": "https://www.youtube.com/watch?v=m7P7bnLxIc4"
+                },
+                {
+                    "title": "(1959) Метрики в задачах регрессии. MSE, MAE, MSLE. Машинное обучение - YouTube",
+                    "url": "https://www.youtube.com/watch?v=io_3ZEfGE_E"
+                },
+                {
+                    "title": "(1959) Продвинутый Claude Code: разработка с AI-агентом на практике - YouTube",
+                    "url": "https://www.youtube.com/watch?v=Vc_tO62OGyw"
+                },
+                {
+                    "title": "(1959) Как подготовиться к алгоритмическому интервью: роадмэп паттернов от 0 до оффера за 180 дней - YouTube",
+                    "url": "https://www.youtube.com/watch?v=zPxUBD0lV7E"
+                },
+                {
+                    "title": "(1959) Claude Code с нуля | Полный курс в одном видео для начинающих - YouTube",
+                    "url": "https://www.youtube.com/watch?v=5R9cEQgPfvo"
+                },
+                {
+                    "title": "(1959) Вся теория НЕЙРОННЫХ СЕТЕЙ за 6 часов — от основ до практики - YouTube",
+                    "url": "https://www.youtube.com/watch?v=a-9WtAXc8uE"
+                },
+                {
+                    "title": "(1971) Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer - YouTube",
+                    "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8"
+                },
+                {
+                    "title": "Создаем GPT: с нуля, в коде, пошагово. - YouTube",
+                    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+                },
+                {
+                    "title": "API против RAG против MCP против A2A: объяснение за 19 минут - YouTube",
+                    "url": "https://www.youtube.com/watch?v=pcEovm0v4pc"
+                },
+                {
+                    "title": "Профилировка .NET приложений. Разбор тестового задания senior .net разработчика. - YouTube",
+                    "url": "https://www.youtube.com/watch?v=B9v7pdfhUYw"
+                },
+                {
+                    "title": "Добавьте интеллект в свои событийно-ориентированные приложения с помощью функций Azure Functions - YouTube",
+                    "url": "https://www.youtube.com/watch?v=KRWclpZumz8"
+                },
+                {
+                    "title": "Як зробити дзвонилку? | Teams, Zoom, Google Meet, Skype, Viber - DIY - YouTube",
+                    "url": "https://www.youtube.com/live/_mPyoMD3y5Y"
+                },
+                {
+                    "title": "15 концепций системного дизайна, которые должен знать каждый senior-разработчик - YouTube",
+                    "url": "https://www.youtube.com/watch?v=21Q3yxco4B8"
+                }
+            ],
+            "windowId": 1052095562
+        },
+        {
+            "name": "Window 1052095624",
+            "tabs": [
+                {
+                    "title": "SDD: как перестать угадывать с ИИ-агентом - YouTube",
+                    "url": "https://www.youtube.com/shorts/rNzlah6owd0"
+                },
+                {
+                    "title": "GitHub - github/spec-kit: 💫 Toolkit to help you get started with SDD or any other process! · GitHub",
+                    "url": "https://github.com/github/spec-kit"
+                },
+                {
+                    "title": "Потужний SDR в дешевому ESP32 - YouTube",
+                    "url": "https://www.youtube.com/watch?v=J-wLyQ0WkNs"
+                },
+                {
+                    "title": "(1959) Руководство по Copilot Cowork - YouTube",
+                    "url": "https://www.youtube.com/watch?v=IOJYOygAvA0"
+                },
+                {
+                    "title": "(1959) Make your Own Agents in Copilot | Complete Tutorial - YouTube",
+                    "url": "https://www.youtube.com/watch?v=UTRTZMwElWg"
+                },
+                {
+                    "title": "(1959) NVIDIA раздаёт нейросеть на 120 млрд — забирай официальный API БЕСПЛАТНО - YouTube",
+                    "url": "https://www.youtube.com/watch?v=XTlpjemCoho"
+                },
+                {
+                    "title": "(1959) Новая функция рабочих процессов в Copilot Studio (полная демонстрация за 20 минут) - YouTube",
+                    "url": "https://www.youtube.com/watch?v=o532hBhzSoQ"
+                },
+                {
+                    "title": "(1959) System Design - Проектируем Систему Уведомлений - YouTube",
+                    "url": "https://www.youtube.com/watch?v=NdWt_Y9eh-c"
+                },
+                {
+                    "title": "(1959) Матвей Попов - YouTube",
+                    "url": "https://www.youtube.com/@ma_popov"
+                },
+                {
+                    "title": "(1959) Обучаем свою ИИ модель / Машинное обучение на Python - YouTube",
+                    "url": "https://www.youtube.com/watch?v=ucIG6zoGABE"
+                },
+                {
+                    "title": "(1971) Copilot Studio: Complete Tutorial for Beginners - YouTube",
+                    "url": "https://www.youtube.com/watch?v=vF2Z4T97xcQ&list=PLSZfLwFd23SSXJoDGHcdrSxyzBKQMxJmQ"
+                },
+                {
+                    "title": "Архитектура Azure: разбор | Реальный e-commerce проект - YouTube",
+                    "url": "https://www.youtube.com/watch?v=z_MbgcmfC18"
+                },
+                {
+                    "title": "Полный обзор экосистемы Rust (почему за Rust будущее) - YouTube",
+                    "url": "https://www.youtube.com/watch?v=fMWThgQmibw"
+                }
+            ],
+            "windowId": 1052095624
         }
     ]
 }
